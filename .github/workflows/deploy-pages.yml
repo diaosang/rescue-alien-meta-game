@@ -1,4 +1,4 @@
-name: Deploy BLACKSITE 09 and ALIEN to GitHub Pages
+name: Build and deploy BLACKSITE 09 and ALIEN to GitHub Pages
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -40,15 +40,30 @@ jobs:
           compressed = base64.b64decode(encoded, validate=True)
           html = gzip.decompress(compressed)
 
-          # Accept a BOM or leading whitespace, but reject a non-HTML payload.
           preview = html.lstrip(b"\xef\xbb\xbf \t\r\n").lower()
           if not preview.startswith((b"<!doctype html", b"<html")):
               raise SystemExit("ALIEN package validation failed: decompressed data is not an HTML document.")
 
-          output = Path("public/alien/index.html")
-          output.write_bytes(html)
-          print(f"ALIEN package verified and expanded: {len(html)} bytes -> {output}")
+          # Save the expanded game as the actual source page, so the
+          # automatic branch-based Pages build cannot overwrite it with a loader.
+          source_output = Path("alien/index.html")
+          source_output.write_bytes(html)
+
+          public_output = Path("public/alien/index.html")
+          public_output.write_bytes(html)
+          print(f"ALIEN package verified: {len(html)} bytes")
           PY
+      - name: Commit expanded ALIEN source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add alien/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish expanded ALIEN game page"
+            git push
+          else
+            echo "ALIEN source is already expanded; no commit needed."
+          fi
       - name: Upload page artifact
         uses: actions/upload-pages-artifact@v3
         with:
