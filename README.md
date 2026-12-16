@@ -4,17 +4,18 @@
 
 ## 在线游玩
 
-**[点击开始游戏：https://diaosang.github.io/rescue-alien-meta-game/](https://diaosang.github.io/rescue-alien-meta-game/)**
+**[点击开始 BLACKSITE 09](https://diaosang.github.io/rescue-alien-meta-game/)**
 
-也可以将该链接生成二维码，在手机微信中扫码打开。
+## ALIEN · 人类培育计划
+
+**[点击开始 ALIEN](https://diaosang.github.io/rescue-alien-meta-game/alien/)**
+
+一款人类培育与经营模拟游戏。安排人类的成长日程、培养技能、向外星顾客交易，在维持容器运转的同时探索上一任主人的秘密。
 
 ## 本地运行
 
-下载仓库中的 `index.html`，使用现代浏览器（Chrome、Edge、Safari 等）打开即可。游戏是单文件网页，不需要安装依赖。
+两个游戏均可使用现代浏览器（Chrome、Edge、Safari 等）打开。ALIEN 位于 `alien/index.html`，BLACKSITE 09 位于根目录 `index.html`。
 
 ## 发布说明
 
-- 游戏主入口：`index.html`
-- 每次推送到 `main` 分支后，GitHub Actions 会自动部署到 GitHub Pages。
-- 固定密码：`0427`
-
+- 推送到 `main` 分支后，GitHub Actions 会自动部署两个游戏到 GitHub Pages。
