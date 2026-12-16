@@ -41,7 +41,7 @@ jobs:
           html = gzip.decompress(compressed)
 
           # Accept a BOM or leading whitespace, but reject a non-HTML payload.
-          preview = html.lstrip(b"\\xef\\xbb\\xbf \\t\\r\\n").lower()
+          preview = html.lstrip(b"\xef\xbb\xbf \t\r\n").lower()
           if not preview.startswith((b"<!doctype html", b"<html")):
               raise SystemExit("ALIEN package validation failed: decompressed data is not an HTML document.")
 
