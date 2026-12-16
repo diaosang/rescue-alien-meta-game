@@ -27,10 +27,28 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
-          mkdir -p public/alien/data
+          mkdir -p public/alien
           cp index.html public/index.html
-          cp alien/index.html public/alien/index.html
-          cp alien/data/*.txt public/alien/data/
+          python3 - <<'PY'
+          import base64
+          import gzip
+          from pathlib import Path
+
+          data_dir = Path("alien/data")
+          parts = ["01", "02a", "02b", "02c", "03", "04", "05", "06", "07"]
+          encoded = "".join((data_dir / f"{name}.txt").read_text(encoding="ascii").strip() for name in parts)
+          compressed = base64.b64decode(encoded, validate=True)
+          html = gzip.decompress(compressed)
+
+          # Accept a BOM or leading whitespace, but reject a non-HTML payload.
+          preview = html.lstrip(b"\\xef\\xbb\\xbf \\t\\r\\n").lower()
+          if not preview.startswith((b"<!doctype html", b"<html")):
+              raise SystemExit("ALIEN package validation failed: decompressed data is not an HTML document.")
+
+          output = Path("public/alien/index.html")
+          output.write_bytes(html)
+          print(f"ALIEN package verified and expanded: {len(html)} bytes -> {output}")
+          PY
       - name: Upload page artifact
         uses: actions/upload-pages-artifact@v3
         with:
