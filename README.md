@@ -19,3 +19,4 @@
 ## 发布说明
 
 - 推送到 `main` 分支后，GitHub Actions 会自动部署两个游戏到 GitHub Pages。
+- ALIEN 的压缩数据会在 Pages 构建阶段展开为完整 HTML，玩家端无需再执行解压。
