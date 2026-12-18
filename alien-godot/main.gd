@@ -734,6 +734,7 @@ func build_orders() -> void:
 
 func accept_order(id: String, reward: int) -> void:
 	credits += reward
+	game_state.money = credits
 	log_lines.push_front("订单 %s 已交付，入账 %d 星币。" % [id, reward])
 	show_toast("订单完成  +%d 星币" % reward)
 	update_ui()
@@ -785,6 +786,7 @@ func advance_turn() -> void:
 			log_lines.push_front("成长：%s" % str(result.gain))
 	if economy:
 		economy.tick()
+		credits = int(game_state.get("money", credits))
 	if narrative:
 		narrative.tick()
 		consume_narrative_queue()
@@ -808,12 +810,6 @@ func action_to_location(action_name: String) -> String:
 	return str(map.get(action_name, "LOC_HOME"))
 
 func end_day() -> void:
-	credits -= 8
-	var rent_text := ""
-	if day % 4 == 0:
-		var rent := 60 + int(day / 4 - 1) * 20
-		credits -= rent
-		rent_text = " 年租 -%d。" % rent
 	day += 1
 	turn = 0
 	age = 8 + int((day - 1) / 4)
@@ -828,8 +824,9 @@ func end_day() -> void:
 	if narrative:
 		narrative.morning()
 		consume_narrative_queue()
+	credits = int(game_state.get("money", credits))
 	paused = true
-	log_lines.push_front("第 %d 天日结：维生费 -8。%s" % [day - 1, rent_text])
+	log_lines.push_front("第 %d 天日结完成。" % [day - 1])
 	save_game()
 	show_toast("日结完成 · 新的一天开始")
 	update_ui()

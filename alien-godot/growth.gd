@@ -284,7 +284,9 @@ func _adult_action() -> String:
 	var highest := "PAINT"
 	for key in SPECIALTY:
 		if s.skills.get(key,0) > s.skills.get(highest,0): highest=key
-	return ["ACT_VISIT","ACT_SU",SPECIALTY[highest],"ACT_LAKE","ACT_IDLE"][int(s.turn)-5]
+	var choices := ["ACT_VISIT","ACT_SU",SPECIALTY[highest],"ACT_LAKE","ACT_IDLE"]
+	var idx := clampi(int(s.turn)-5,0,choices.size()-1)
+	return choices[idx]
 
 func _micro(id:String,step:int) -> Array[String]:
 	var list:Array[String]=[]
@@ -765,14 +767,14 @@ func execute(prep:Dictionary,choice:int,bargain:String) -> Dictionary:
 	if s.cog>=3: _first("first_seen_board",id)
 	var special := _explore(prep.step,opt) if id=="ACT_EXPLORE" else _interact(id,opt,res)
 	var low:bool = old.mood<4 or old.stamina<=2 or factor==0.5
-	var mood_now:int=s.mood
-	var stamina_now:int=s.stamina
+	var interaction_mood:int=s.mood-old.mood
+	var interaction_stamina:int=s.stamina-old.stamina
 	s.mood=old.mood
 	s.stamina=old.stamina
 	var mul := _multiplier(a,factor)
-	s.mood=mood_now
-	s.stamina=stamina_now
 	_apply_gain(a,mul)
+	s.mood+=interaction_mood
+	s.stamina+=interaction_stamina
 	var product := _produce(id,opt,res)
 	var line := _reaction(id,low,prep,res,special)
 	if id not in s.act_counts: _remember("FIRST",id,res)
@@ -783,8 +785,6 @@ func execute(prep:Dictionary,choice:int,bargain:String) -> Dictionary:
 	return {"id":id,"line":line,"gain":_results(old,product)}
 
 func postscript(id:String) -> String:
-	if s.get("used_ps","") == id or id not in d.lines.postscripts:
-		return s.get("ps_reply","")
 	if not s.get("used_ps","").is_empty():
 		return s.ps_reply
 	var row = null

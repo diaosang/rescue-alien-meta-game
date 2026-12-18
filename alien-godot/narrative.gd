@@ -481,6 +481,8 @@ func tick() -> void:
 	if s.turn >= 10: night()
 
 func night() -> void:
+	if economy:
+		economy.night()
 	_check("DayEnd")
 	# Scheduled departures, birthday and faction drift live at day-end in the source design.
 	if s.day == 4 and _alive("RES_GUI"):

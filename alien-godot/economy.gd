@@ -679,7 +679,7 @@ func tick() -> void:
 	if "ORD_C02" in s.held and not s.o_cry_done:
 		s.o_cry = s.dark == 0 and act not in ["ACT_SU","ACT_VISIT"]
 		s.o_cry_done = true
-	if s.turn == _c("TURNS_PER_DAY"):
+	if s.turn >= _c("TURNS_PER_DAY") - 1:
 		if "ORD_C06" in s.held:
 			s.o_awake = int(s.o_awake)+1 if act != "ACT_REST" else 0
 		if "ORD_T07" in s.held:
@@ -973,3 +973,4 @@ func auction() -> void:
 		if text.begins_with("（认知≥3）") and s.cog < 3: continue
 		if text.begins_with("（认知<3）") and s.cog >= 3: continue
 		s.queue.append([lines[i][0],text.replace("（认知≥3）","").replace("（认知<3）","").format(args)])
+
