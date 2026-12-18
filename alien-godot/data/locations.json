@@ -1,0 +1,101 @@
+[
+  {
+    "id": "LOC_HOME",
+    "name": "灯塔小屋",
+    "open": "全天",
+    "residents": "RES_SU",
+    "actions": "家里所有行动",
+    "findables": "阁楼饼干盒（ITEM_BISCUIT_BOX）、旧照片"
+  },
+  {
+    "id": "LOC_SCHOOL",
+    "name": "糖罐小学",
+    "open": "清晨–上午",
+    "residents": "RES_WEN, RES_YAN, RES_KUI, RES_NUOMI, RES_DOUDOU, RES_JIAOJIAO, RES_LINJIAN",
+    "actions": "上学、找同学",
+    "findables": "温老师的小说草稿"
+  },
+  {
+    "id": "LOC_MARKET",
+    "name": "集市广场",
+    "open": "上午–傍晚",
+    "residents": "RES_LUO, RES_QIN, RES_LILIAN",
+    "actions": "购物、帮工、听八卦、看布告栏",
+    "findables": "糖、情报、失物"
+  },
+  {
+    "id": "LOC_THEATER",
+    "name": "小剧场",
+    "open": "午后–夜晚",
+    "residents": "RES_BIAO, RES_LILIAN",
+    "actions": "看排练、演出、救场",
+    "findables": "旧海报、观众留言"
+  },
+  {
+    "id": "LOC_LAKE",
+    "name": "镜湖",
+    "open": "清晨–傍晚",
+    "residents": "RES_YE（RES_AJIU 偶尔）",
+    "actions": "钓鱼、游泳、看天",
+    "findables": "漂流瓶、湖底的镜头"
+  },
+  {
+    "id": "LOC_CLINIC",
+    "name": "诊所",
+    "open": "上午–傍晚",
+    "residents": "RES_BAI",
+    "actions": "帮忙、看病",
+    "findables": "失踪者名单"
+  },
+  {
+    "id": "LOC_FOREST",
+    "name": "后山森林",
+    "open": "午后（探险入口）",
+    "residents": "RES_CHENDA, RES_LAOHUI, RES_AJIU, RES_XIAOYA",
+    "actions": "森林探险",
+    "findables": "野果、旧零件、项圈"
+  },
+  {
+    "id": "LOC_MAYOR",
+    "name": "镇长家",
+    "open": "傍晚（受邀）",
+    "residents": "RES_FANG, RES_LIU, RES_YAN",
+    "actions": "做客",
+    "findables": "神谕箱的嗡嗡声"
+  },
+  {
+    "id": "LOC_FOG",
+    "name": "雾墙边缘",
+    "open": "仅探险抵达",
+    "residents": "—",
+    "actions": "禁止进入",
+    "findables": "女式布鞋（ITEM_QIN_SHOE）"
+  },
+  {
+    "id": "LOC_OBS",
+    "name": "旧观测站",
+    "open": "探险第 3 回合解锁",
+    "residents": "—",
+    "actions": "调查",
+    "findables": "芙洛的工作日志（ITEM_FLO_LOG）"
+  },
+  {
+    "explore": [
+      {
+        "step": "第 1 回合 · 林边",
+        "desc": "{name}在林子边撞见陈野。“我知道一条近路，只有我知道。你别告诉别人。”",
+        "options": "跟他走 → BOD+3，本次探险少 1 回合，RES_YE 熟悉 +10\n走大路 → WIL+1"
+      },
+      {
+        "step": "第 2 回合 · 深处",
+        "desc": "林子里有人在吹口哨，像鸟叫，又不像。",
+        "options": "循声去找 → 遇见 RES_AJIU\n躲起来 → 看见 RES_XIAOYA 走过，flag:saw_collar\n原路返回 → 结束探险，剩余回合还给纸条"
+      },
+      {
+        "step": "第 3 回合 · 尽头",
+        "desc": "林子的尽头是一堵雾。雾不动，也不冷。",
+        "options": "摸一下雾 → WIL+2，情绪=害怕，当晚日记写噩梦\n捡起地上的鞋 → 得 ITEM_QIN_SHOE\n喊“有人吗” → 雾里有人回答“回去。”，flag:heard_laohui\n（第 2 次起可选 往左边走 → 解锁 LOC_OBS）"
+      }
+    ]
+  }
+]

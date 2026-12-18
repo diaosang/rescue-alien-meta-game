@@ -1,0 +1,640 @@
+{
+  "storylines": [
+    {
+      "id": "SL_01",
+      "name": "面包店的第二个面包",
+      "cast": [
+        "RES_QIN",
+        "RES_WEN",
+        "RES_KUI",
+        "RES_LINJIAN"
+      ],
+      "summary": "秦叔每天多烤一个亡妻爱吃的面包；他和温老师越走越近，小葵以为爸爸要“换一个家人”。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_SL01_EXTRA_BREAD",
+          "cond": "day>=2 && day<=10 && seg==Evening && action==ACT_MARKET",
+          "note": "傍晚去集市即可触发。TA 选“帮你吃掉一半”可让秦叔第一次不再独自吃完那个面包。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_SL01_RAIN_TALK",
+          "cond": "flag:sl01_started && day>=9 && day<=20 && weather==Rain && loc==LOC_MARKET",
+          "note": "需要下雨：玩家可用 SKY_RAIN 主动制造。TA 的回答决定小葵是否开始怀疑父亲（flag:sl01_push）。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL01_LINJIAN_FACE",
+          "cond": "day>=13 && day<=24 && loc==LOC_MARKET && RES_LINJIAN.alive",
+          "note": "林间与秦叔同在集市时触发。TA 选择去安慰谁，影响小葵与林间之后的关系。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_QIN_WEN",
+          "cond": "ORD_T02 条件满足 || (day>=26 && flag:sl01_push && flag:sl01_rain_seen)",
+          "note": "已有事件。可由双心婚介所订单（ORD_T02）推动，也会在第 26 天后因 TA 的建议自然发生；随后接 EVT_KUI_RUNAWAY（已有）。"
+        },
+        {
+          "step": 5,
+          "event": "EVT_SL01_FAMILY_DINNER",
+          "cond": "EVT_KUI_RUNAWAY 选 1 或 2 后第 2 天",
+          "note": "小葵回家并和好后，邀请 TA 吃一顿四个人的晚饭。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_01_A",
+          "cond": "flag:sl01_dinner",
+          "result": "四个人分着吃完一个面包；秦叔从此不再多烤。"
+        },
+        {
+          "id": "SL_01_B",
+          "cond": "EVT_KUI_RUNAWAY 选“不管”",
+          "result": "小葵自己回家，鞋湿了一只；从此不再叫温老师，也不再吃硬皮。"
+        },
+        {
+          "id": "SL_01_C",
+          "cond": "第 40 天仍未触发 EVT_QIN_WEN",
+          "result": "秦叔每天仍多烤一个面包，晚上自己吃掉；温老师每天路过面包店，从不进去。"
+        }
+      ],
+      "orders": [
+        "ORD_T02"
+      ]
+    },
+    {
+      "id": "SL_02",
+      "name": "神谕箱",
+      "cast": [
+        "RES_FANG",
+        "RES_YAN",
+        "RES_LIU",
+        "RES_CHENDA"
+      ],
+      "summary": "镇长每年冬天对着铁箱子念一个名字；他的儿子发现了，必须在父亲和全镇之间选一边。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_SL02_HUM",
+          "cond": "day>=6 && day<=16 && seg==Evening && action==ACT_VISIT && target==RES_YAN && rel.RES_YAN.familiarity>=30",
+          "note": "傍晚去找阿砚玩，第一次听见书房里的嗡嗡声。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_ORACLE",
+          "cond": "day>=21 && day<=24 && rel.RES_YAN.affection>=30",
+          "note": "已有事件：阿砚说出父亲念的名字。TA 可选择告诉陈野、告诉白医生或装作没听见。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL02_FATHER_SON",
+          "cond": "day>=25 && day<=32 && (flag:warn_chen || flag:bai_oracle || !RES_CHENDA.alive)",
+          "note": "阿砚质问父亲后来找 TA。TA 的建议把故事线分成揭发 / 共谋 / 出走三支。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_SL02_TOWN_MEETING",
+          "cond": "flag:sl02_expose && day>=30",
+          "note": "揭发支：阿砚当众念出名单。TA 可以站上木箱陪他。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_02_A",
+          "cond": "flag:sl02_expose",
+          "result": "方鸿失去镇长职位；神谕箱失联，公司之后无法再通过镇长执行“人员调度”。"
+        },
+        {
+          "id": "SL_02_B",
+          "cond": "flag:sl02_complicit",
+          "result": "第 36 天，阿砚接过神谕箱的钥匙。他每年冬天开始替父亲念名字，念得很小声。"
+        },
+        {
+          "id": "SL_02_C",
+          "cond": "flag:sl02_flee",
+          "result": "柳姨带着阿砚搬进森林；镇长家的灯每晚亮到天亮，只剩一个人。"
+        }
+      ],
+      "orders": [
+        "ORD_T03"
+      ]
+    },
+    {
+      "id": "SL_03",
+      "name": "两顶帽子",
+      "cast": [
+        "RES_DOUDOU",
+        "RES_JIAOJIAO"
+      ],
+      "summary": "一对永远一起出现的双胞胎：被卖掉一个，或者都留下来，然后吵一架“到底谁是我”。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_SL03_SWAP",
+          "cond": "day>=3 && day<=8 && action==ACT_SCHOOL",
+          "note": "双胞胎换帽子骗老师。TA 能不能认出角角，决定角角之后是否信任 TA。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_TWO_HATS",
+          "cond": "ORD_C05 已交付",
+          "note": "已有订单与事件：第 9–12 天咕叽想买走一个。玩家可以拒绝、拖到期限过去，或用钱以外的办法挡掉（不接单即可）。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL03_ONE_SHOE",
+          "cond": "flag:two_hats && 交付后第 5 天起",
+          "note": "卖掉支：留下的那个请 TA 画一张被卖走的那个。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_SL03_WHO_AM_I",
+          "cond": "day>=29 && day<=34 && RES_DOUDOU.alive && RES_JIAOJIAO.alive",
+          "note": "未卖支：15 岁时角角剪掉头发，两人第一次大吵。"
+        },
+        {
+          "step": 5,
+          "event": "EVT_SL03_OWN_THING",
+          "cond": "flag:sl03_fight && day>=32 && action==ACT_VISIT && target==RES_JIAOJIAO",
+          "note": "TA 送角角一样“只属于她”的东西。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_03_A",
+          "cond": "flag:two_hats",
+          "result": "留下的那个每天戴两顶帽子，假装两个人都在。"
+        },
+        {
+          "id": "SL_03_B",
+          "cond": "flag:sl03_own",
+          "result": "豆豆主动剪了一样的短发，说“这次是我学你”；两人第一次穿不一样的衣服。"
+        },
+        {
+          "id": "SL_03_C",
+          "cond": "flag:sl03_fight && !flag:sl03_own",
+          "result": "角角搬到森林边的棚子里住，每天傍晚回镇上，在豆豆窗外唱一首歌。"
+        }
+      ],
+      "orders": [
+        "ORD_C05"
+      ]
+    },
+    {
+      "id": "SL_04",
+      "name": "雾墙症",
+      "cast": [
+        "RES_BAI",
+        "RES_NUOMI"
+      ],
+      "summary": "不信神的医生和没人信的小孩一起，算出了“冬天的最后一天”。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_NUOMI_SAW",
+          "cond": "day>=5",
+          "note": "已有事件：选“我信”得到 flag:believe_nuomi。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_SL04_CALENDAR",
+          "cond": "flag:believe_nuomi && day>=10 && day<=20 && action==ACT_CLINIC && clinicVisits>=2",
+          "note": "去诊所帮忙 2 次以上，白医生拿出她的记录。TA 可以加入调查。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL04_NEWSPAPER",
+          "cond": "flag:sl04_team && day>=17 && day<=23",
+          "note": "糯米办《糖罐快报》第零期，请 TA 画插图。之后全镇知道“冬天的最后一天要躲好”。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_SL04_CELLAR",
+          "cond": "day==24 && flag:sl04_predicted",
+          "note": "第 24 天年度抽检当天，全镇躲进罗太太的地窖。TA 可以一起躲，也可以回家陪苏婆婆。"
+        },
+        {
+          "step": 5,
+          "event": "EVT_BAI_SUSPECT / EVT_NUOMI_NEWS",
+          "cond": "ORD_T05 或 ORD_Y02 已交付",
+          "note": "已有事件：卖掉白医生的笔记或白医生本人，故事线走向另外两个结局。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_04_A",
+          "cond": "flag:sl04_hid",
+          "result": "地窖之夜：第 24 天的抽检落空，公司记下一次“异常”。"
+        },
+        {
+          "id": "SL_04_B",
+          "cond": "ORD_Y02 已交付",
+          "result": "白医生被买断；糯米接手病历本，《糖罐快报》第一期的头条是“白医生没有走丢”。"
+        },
+        {
+          "id": "SL_04_C",
+          "cond": "ORD_T05 已交付 && !flag:sl04_hid",
+          "result": "白医生发现笔记被动过，从此不再记录，也不再跟任何人说日期。"
+        }
+      ],
+      "orders": [
+        "ORD_T05",
+        "ORD_C08",
+        "ORD_Y02"
+      ]
+    },
+    {
+      "id": "SL_05",
+      "name": "最后一场戏",
+      "cast": [
+        "RES_BIAO",
+        "RES_LILIAN"
+      ],
+      "summary": "抄了别人成名作的过气演员，想写一出自己的戏，留住要走进雾墙的未婚妻。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_SL05_PLAGIARISM",
+          "cond": "day>=10 && day<=22 && action==ACT_THEATER",
+          "note": "TA 在后台翻到《雾中客》原稿。可以问、可以不问、也可以卖给玛瑙馆长。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_SL05_LEAVING",
+          "cond": "day>=22 && day<=30 && !flag:sl05_leaving_done",
+          "note": "莉莉安给 TA 剪头发时说出计划。TA 告诉阿彪会让他开始写戏（flag:biao_writing）。也可由 ORD_T10 走 EVT_LILIAN_BREAKUP（已有）。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL05_REHEARSAL",
+          "cond": "flag:biao_writing && day>=26 && day<=36 && RES_BIAO.alive",
+          "note": "阿彪兑现当年的约定，给 TA 写了一个角色；最后一句台词由 TA 定。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_SL05_PREMIERE",
+          "cond": "flag:sl05_rehearsed && day>=35 && day<=39 && loc==LOC_THEATER && RES_BIAO.alive",
+          "note": "傍晚在剧场首演。噗噗夫人若有在手订单（ORD_Y01），会进入直播间。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_05_A",
+          "cond": "flag:sl05_premiere && RES_LILIAN.alive",
+          "result": "首演结束，莉莉安说“这戏还挺长的，我想看完再走”，本周目不再走进雾墙。"
+        },
+        {
+          "id": "SL_05_B",
+          "cond": "!flag:sl05_premiere && RES_LILIAN.alive",
+          "result": "第 40 天日结，莉莉安一个人走进雾墙；理发店门口留着一把没收起来的剪刀。"
+        },
+        {
+          "id": "SL_05_C",
+          "cond": "ORD_Y01 已交付",
+          "result": "戏没有演完。小剧场门上贴着“今日停演”，下面有人加了一行“明日也停”。（EVT_EMPTY_SEAT）"
+        }
+      ],
+      "orders": [
+        "ORD_T10",
+        "ORD_Y01"
+      ]
+    },
+    {
+      "id": "SL_06",
+      "name": "天上的人",
+      "cast": [
+        "RES_WEN"
+      ],
+      "summary": "温老师偷偷写的小说《天上的人》，写的正是玩家每天在做的事。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_SL06_DRAFT",
+          "cond": "day>=8 && day<=16 && action==ACT_SCHOOL && rand<0.3",
+          "note": "TA 在讲台抽屉里看到稿纸。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_SL06_TOO_ACCURATE",
+          "cond": "flag:sl06_started && day>=17 && day<=28",
+          "note": "新章节写中了玩家最近一次交付。嘟嘟噜想直播朗读（玩家在两回合之间决定是否同意）。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL06_CONFISCATE",
+          "cond": "flag:sl06_started && day>=27 && day<=34 && (flag:sl06_streamed || miracle>=40)",
+          "note": "上司要求没收手稿。玩家可以收钱、熄灯让手稿“丢失”，或让 TA 帮老师藏起来。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_SL06_LAST_CHAPTER",
+          "cond": "flag:sl06_saved && day>=36",
+          "note": "温老师把写了一半的最后一章交给 TA。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_06_A",
+          "cond": "flag:sl06_taken",
+          "result": "手稿被没收，温老师再也没有在抽屉里放过稿纸。"
+        },
+        {
+          "id": "SL_06_B",
+          "cond": "flag:sl06_streamed && !flag:sl06_taken",
+          "result": "小说在外星和镇上同时传开，神迹值 +15；有人开始照着小说里的样子对天祈祷。"
+        },
+        {
+          "id": "SL_06_C",
+          "cond": "flag:sl06_read_sky || flag:sl06_oc_wrote",
+          "result": "最后一章的结尾空着，成人礼那天由 TA 带到现场。"
+        }
+      ],
+      "orders": []
+    },
+    {
+      "id": "SL_07",
+      "name": "父亲和森林",
+      "cast": [
+        "RES_CHENDA",
+        "RES_YE",
+        "RES_LAOHUI"
+      ],
+      "summary": "儿子以为父亲是个酒鬼，跟踪一夜才知道，他每天晚上在给森林里的人送饭。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_SL07_FOLLOW",
+          "cond": "day>=6 && day<=16 && rel.RES_YE.familiarity>=20",
+          "note": "陈野邀请 TA 一起跟踪父亲。答应后，下一次 ACT_EXPLORE 第 2 回合替换为 step 2。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_SL07_SACKS",
+          "cond": "flag:sl07_follow && action==ACT_EXPLORE",
+          "note": "看见陈大给野生人类送粮。TA 可以叫住他、悄悄走开，或拍下来卖掉（会让陈大被锁定为下一个提名对象）。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_ORACLE",
+          "cond": "day>=21 && day<=24",
+          "note": "已有事件：镇长念出陈大的名字。TA 告诉陈野（flag:warn_chen）可救下陈大；ORD_T03 交付则陈大离开。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_SL07_GUARD",
+          "cond": "day>=25 && RES_CHENDA.alive && (flag:warn_chen || flag:sl07_father_known)",
+          "note": "陈大活下来：父子一起守林。"
+        },
+        {
+          "step": 5,
+          "event": "EVT_SL07_AXE",
+          "cond": "!RES_CHENDA.alive && day>=26",
+          "note": "陈大离开后（EVT_YE_ALONE 之后）：陈野要拿斧子走进雾墙找父亲。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_07_A",
+          "cond": "RES_CHENDA.alive && 第 40 天",
+          "result": "父子一起守林；陈野在泥地上写的字，终于有人认得了。"
+        },
+        {
+          "id": "SL_07_B",
+          "cond": "!RES_CHENDA.alive && !flag:sl07_fogwalk",
+          "result": "陈大被提名带走；陈野每年冬天都在镇长家门口站一夜。"
+        },
+        {
+          "id": "SL_07_C",
+          "cond": "flag:sl07_fogwalk",
+          "result": "陈野走进雾墙又从另一边走出来，知道了“这里没有外面”，跟着老灰守林。"
+        }
+      ],
+      "orders": [
+        "ORD_T03"
+      ]
+    },
+    {
+      "id": "SL_08",
+      "name": "退货",
+      "cast": [
+        "RES_XIAOYA",
+        "RES_AJIU",
+        "RES_LAOHUI"
+      ],
+      "summary": "森林里那个不说话的孩子，项圈上刻着宠物店的编号：他是被卖出去、又被退回来的。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_SL08_COLLAR",
+          "cond": "action==ACT_EXPLORE && (flag:saw_collar || flag:sl07_seen)",
+          "note": "探险时第二次遇见小哑。TA 可以帮他摘项圈、念出编号，或分他零食。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_SL08_NAME",
+          "cond": "flag:sl08_met && day>=14",
+          "note": "阿九请 TA 给小哑起名字。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL08_GUJI_LETTER",
+          "cond": "flag:sl08_met && day>=17 && day<=30",
+          "note": "咕叽来信想回收旧型号。玩家可以拒绝、卖掉（不可逆，计入卖人），或不回复。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_SL08_FIRST_WORD",
+          "cond": "flag:sl08_named && RES_XIAOYA.alive && day>=30 && action==ACT_EXPLORE",
+          "note": "小哑第一次开口。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_08_A",
+          "cond": "flag:sl08_named && RES_XIAOYA.alive",
+          "result": "小哑开口说出了自己的名字；台词库切换为会说话的版本。"
+        },
+        {
+          "id": "SL_08_B",
+          "cond": "flag:sl08_sold",
+          "result": "项圈挂在森林边的树上。阿九每天对着它学一声鸟叫，没有回应。"
+        },
+        {
+          "id": "SL_08_C",
+          "cond": "flag:sl08_named && 成人礼选择收养",
+          "result": "灯塔小屋的饭桌多了一把椅子（个人感情结局“家人”）。"
+        }
+      ],
+      "orders": []
+    },
+    {
+      "id": "SL_09",
+      "name": "外星周边",
+      "cast": [
+        "RES_KUI",
+        "RES_LUO",
+        "RES_NUOMI"
+      ],
+      "summary": "玩家卖掉的一缕头发，变成了外星集市上的爆款玩偶；有一天，TA 在天空的广告里看见了自己。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_SL09_SKY_AD",
+          "cond": "flag:doll && weather==Sunny",
+          "note": "ORD_T04 交付 3 天后的第一个晴天，天空出现玩偶广告。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_SL09_FAN_LETTER",
+          "cond": "flag:sl09_seen && 2 天后",
+          "note": "外星粉丝来信。玩家决定让 TA 回信、全部删掉，或把回信权卖给嘟嘟噜。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL09_KNOCKOFF",
+          "cond": "flag:sl09_seen && action==ACT_MARKET",
+          "note": "罗太太开始卖手缝的“天上的娃娃”。TA 可以买、阻止，或在每个娃娃背后签名。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_09_A",
+          "cond": "flag:sl09_reply || flag:sl09_sign",
+          "result": "TA 把周边当作自己的作品，开始给外星的小粉丝画画（职业结局“外星爱豆”权重 +）。"
+        },
+        {
+          "id": "SL_09_B",
+          "cond": "cog>=3 && trust<40",
+          "result": "TA 每天对着天上的广告扔石头；玻璃没碎，但广告从此只在夜里出现。"
+        },
+        {
+          "id": "SL_09_C",
+          "cond": "flag:sl09_delete && flag:sl09_stop",
+          "result": "周边停产。罗太太把剩下的娃娃留在柜台最里面，谁来要都说卖完了。"
+        }
+      ],
+      "orders": [
+        "ORD_T04",
+        "ORD_Y03"
+      ]
+    },
+    {
+      "id": "SL_10",
+      "name": "纸条盒",
+      "cast": [
+        "RES_SU",
+        "RES_LAOHUI",
+        "RES_AJIU"
+      ],
+      "summary": "阁楼饼干盒里有 62 年前的纸条；纸条上的丑字，和森林里树上刻的字一模一样。",
+      "steps": [
+        {
+          "step": 1,
+          "event": "EVT_BISCUIT_BOX",
+          "cond": "day>=3 && action==ACT_CHORE",
+          "note": "已有事件：做家务时在阁楼翻到饼干盒。"
+        },
+        {
+          "step": 2,
+          "event": "EVT_OPEN_BOX",
+          "cond": "day>=9",
+          "note": "已有事件：打开饼干盒。选“拿给苏婆婆看”得到 flag:su_told。"
+        },
+        {
+          "step": 3,
+          "event": "EVT_SL10_SU_STORY",
+          "cond": "flag:su_told && day>=12 && day<=30 && action==ACT_SU",
+          "note": "陪苏婆婆时，她讲那个写纸条的人。"
+        },
+        {
+          "step": 4,
+          "event": "EVT_SL10_TREE_CHAR",
+          "cond": "flag:sl10_su_story && action==ACT_EXPLORE && (rel.RES_AJIU.familiarity>=20 || flag:sl08_met)",
+          "note": "阿九带 TA 看老灰刻字的树；之后 EVT_LAOHUI_TRUTH（已有）的 flag:heard_laohui 视为满足。"
+        },
+        {
+          "step": 5,
+          "event": "EVT_LAOHUI_TRUTH → EVT_REUNION / EVT_SL10_LAST_NOTE",
+          "cond": "stage==Youth",
+          "note": "已有事件：老灰承认身份，带去见苏婆婆则两位老人重逢；苏婆婆去世后 EVT_SL10_LAST_NOTE 留下最后一张纸条。"
+        }
+      ],
+      "endings": [
+        {
+          "id": "SL_10_A",
+          "cond": "flag:su_laohui_reunited",
+          "result": "两位老人在镜湖边隔着一张长椅坐着，一句话也没说。"
+        },
+        {
+          "id": "SL_10_B",
+          "cond": "!flag:su_laohui_reunited && flag:sl10_delivered",
+          "result": "苏婆婆到死没见上他；老灰收到了最后一张纸条，在葬礼外站了一夜。"
+        },
+        {
+          "id": "SL_10_C",
+          "cond": "ORD_C10 已交付 || ORD_Y06 已交付且纸条盒未藏起",
+          "result": "纸条盒被卖掉或被回收；真结局需走替代线索。"
+        }
+      ],
+      "orders": [
+        "ORD_C10",
+        "ORD_Y06"
+      ]
+    }
+  ],
+  "festivals": [
+    {
+      "id": "FES_SPRING",
+      "name": "风筝节",
+      "season": "Spring",
+      "turns": "5-6",
+      "loc": "LOC_LAKE",
+      "activity": "镜湖边草坡放风筝。春天的采样日第 5–6 回合安排 ACT_LAKE 或 ACT_VISIT（目标在湖边）即参加。成绩 = 手工等级×10 + 体能/4 + 随机 0–20；前一天做过 ACT_CRAFT 且小互动选“做风筝” +15。下雨时改在集市屋檐下比“谁的风筝最好看”，只算手工。第一名：糖×3、名气 +3；同场居民熟悉 +5。直播：活动期间打赏 ×1.5。",
+      "by_stage": {
+        "Child": "和小葵、双胞胎一起放；豆豆的风筝每年挂树上（EVT_FES_SPRING_CHILD）。",
+        "Teen": "TA 说放风筝是小孩的事，却总会来；若暗恋对象在场，50% 两人风筝线缠在一起（EVT_FES_SPRING_TEEN）。",
+        "Youth": "风大的年份，阿九的风筝第一次碰到玻璃罩，全镇知道“天是硬的”（EVT_FES_SPRING_YOUTH）。"
+      }
+    },
+    {
+      "id": "FES_SUMMER",
+      "name": "夏夜祭",
+      "season": "Summer",
+      "turns": "5-6 游泳比赛 / 9-10 湖灯会",
+      "loc": "LOC_LAKE",
+      "activity": "午后游泳比赛：成绩 = 体能/2 + 随机 0–30，陈野是固定对手（成绩 = 40 + 天数×3）。夜晚湖灯会：每人放一盏纸灯写一个愿望，玩家在两回合之间可看 TA 的愿望（认知 ≥2 后 TA 会把灯倒扣，愿望看不到）。当天第 9–10 回合童年也允许外出，但只限 LOC_LAKE。奖品：游泳第一名得“夏夜祭奖章”（饰品，心情 +2）。直播：灯会打赏 ×2。",
+      "by_stage": {
+        "Child": "苏婆婆带 TA 放第一盏灯，告诉 TA 灯会漂到雾墙那边（EVT_FES_SUMMER_CHILD）。",
+        "Teen": "游泳比赛对上陈野；幸运骰开盘竞猜，可让 TA 故意放慢（EVT_FES_SUMMER_TEEN）。",
+        "Youth": "TA 把灯倒扣着放进湖里，不让天上看见愿望（EVT_FES_SUMMER_YOUTH）。"
+      }
+    },
+    {
+      "id": "FES_AUTUMN",
+      "name": "丰收祭",
+      "season": "Autumn",
+      "turns": "5-6",
+      "loc": "LOC_MARKET",
+      "activity": "集市广场比赛，比赛项目随阶段变化：童年画画比赛（EVT_HARVEST，画作质量 vs 阿砚 = 90 + 天数×2）；少年歌唱比赛（音乐等级×10 + 魅力/4 + 随机 0–20，对手阿砚 = 100 + 天数×2）；青春话剧《丰收》（表演等级×10 + 魅力/4，阿彪主办）。幸运骰每年开一次插单押注（ORD_C07 及后续变体）。奖品：蜂蜜一罐、名气 +5。",
+      "by_stage": {
+        "Child": "画画比赛（已有 EVT_HARVEST / EVT_HARVEST_CAT）。",
+        "Teen": "歌唱比赛，阿砚坐第一排记谁跑调（EVT_FES_AUTUMN_TEEN）。",
+        "Youth": "话剧《丰收》：每年丰收，每年少一个人（EVT_FES_AUTUMN_YOUTH）。"
+      }
+    },
+    {
+      "id": "FES_WINTER",
+      "name": "雪夜",
+      "season": "Winter",
+      "turns": "9-10",
+      "loc": "LOC_HOME",
+      "activity": "与生日合并。第 9 回合：堆雪人或交换礼物（可给一位居民送礼，好感 +10）；第 10 回合：生日照、吹蜡烛、生日台词（12.6）。第 4、24 天的雪夜同时执行年度抽检：当晚灯塔小屋外会多一串很大的、不属于任何人的脚印。第 40 天的雪夜由成人礼前夜规则处理，不播节庆对白。",
+      "by_stage": {
+        "Child": "TA 堆了一个看天的雪人（EVT_FES_WINTER_CHILD）。",
+        "Teen": "TA 在雪地上写字又抹掉（EVT_FES_WINTER_TEEN）。",
+        "Youth": "TA 把门框上的身高线全部描了一遍（EVT_FES_WINTER_YOUTH，需认知 ≥3）。"
+      }
+    }
+  ]
+}

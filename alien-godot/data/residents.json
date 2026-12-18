@@ -1,0 +1,490 @@
+[
+  {
+    "id": "RES_SU",
+    "name": "苏婆婆",
+    "age": 80,
+    "gender": "女",
+    "role": "同住，退休图书管理员",
+    "schedule": [
+      "HOME",
+      "HOME",
+      "HOME",
+      "HOME"
+    ],
+    "traits": [
+      "温和",
+      "寡言",
+      "耳背"
+    ],
+    "secret": "她就是 62 年前收纸条的小苏",
+    "want": "死前再收到一张“他”的纸条",
+    "alienTag": "回收：旧货",
+    "romanceable": false,
+    "greetLine": "醒啦？脸先洗，饭在锅里。",
+    "idleLine": "嗯？你说什么？……哦，那句我听见了。"
+  },
+  {
+    "id": "RES_KUI",
+    "name": "小葵",
+    "age": 8,
+    "gender": "女",
+    "role": "面包店的女儿",
+    "schedule": [
+      "SCHOOL",
+      "SCHOOL",
+      "MARKET",
+      "MARKET"
+    ],
+    "traits": [
+      "外向",
+      "话多",
+      "爱撒小谎"
+    ],
+    "secret": "知道妈妈不是“出远门”",
+    "want": "走出雾墙去找妈妈",
+    "alienTag": "观赏：S",
+    "romanceable": true,
+    "greetLine": "你就是灯塔那家的？我叫小葵，我家面包全镇第一，第二是我爸做的。",
+    "idleLine": "我跟你说一个秘密，你不能告诉别人，除了我说的那几个人。"
+  },
+  {
+    "id": "RES_QIN",
+    "name": "秦叔",
+    "age": 39,
+    "gender": "男",
+    "role": "面包师",
+    "schedule": [
+      "MARKET",
+      "MARKET",
+      "MARKET",
+      "MARKET"
+    ],
+    "traits": [
+      "温和",
+      "爱哭",
+      "固执"
+    ],
+    "secret": "每天多烤一个妻子爱吃的面包",
+    "want": "妻子回来，或允许自己爱上别人",
+    "alienTag": "食用：面粉味",
+    "romanceable": false,
+    "greetLine": "小孩，拿着，刚出炉的。别告诉小葵我多给了你一个。",
+    "idleLine": "今天的面包有点咸。不是我哭的，是盐放多了。"
+  },
+  {
+    "id": "RES_YAN",
+    "name": "阿砚",
+    "age": 9,
+    "gender": "男",
+    "role": "镇长的儿子，学霸",
+    "schedule": [
+      "SCHOOL",
+      "SCHOOL",
+      "SCHOOL",
+      "MAYOR"
+    ],
+    "traits": [
+      "内向",
+      "强势",
+      "嘴毒"
+    ],
+    "secret": "半夜喂一只叫“第二名”的猫",
+    "want": "有一天可以不考第一",
+    "alienTag": "研究：A",
+    "romanceable": true,
+    "greetLine": "你的字写得像被雨淋过。……我没说难看。",
+    "idleLine": "错题本借你。利息是一颗糖，按天算。"
+  },
+  {
+    "id": "RES_FANG",
+    "name": "方鸿",
+    "age": 51,
+    "gender": "男",
+    "role": "镇长",
+    "schedule": [
+      "MAYOR",
+      "MARKET",
+      "MAYOR",
+      "MAYOR"
+    ],
+    "traits": [
+      "体面",
+      "控制欲"
+    ],
+    "secret": "公司线人，每年对神谕箱提名一人",
+    "want": "保住儿子",
+    "alienTag": "公司：合作者",
+    "romanceable": false,
+    "greetLine": "灯塔家的孩子啊，代我向苏老师问好。镇上有什么事，先来找我。",
+    "idleLine": "规矩不是用来伤人的，是用来让大家都活着的。"
+  },
+  {
+    "id": "RES_LIU",
+    "name": "柳姨",
+    "age": 46,
+    "gender": "女",
+    "role": "镇长夫人，种花",
+    "schedule": [
+      "MAYOR",
+      "MARKET",
+      "FOREST",
+      "MAYOR"
+    ],
+    "traits": [
+      "温柔",
+      "隐忍"
+    ],
+    "secret": "偷偷给森林里的人送饭；给天上写匿名信",
+    "want": "离开方鸿",
+    "alienTag": "观赏：B",
+    "romanceable": false,
+    "greetLine": "这朵送你。别问为什么开在冬天，它自己想开的。",
+    "idleLine": "嘘。你没在这里见过我，好不好？"
+  },
+  {
+    "id": "RES_NUOMI",
+    "name": "糯米",
+    "age": 7,
+    "gender": "女",
+    "role": "桂奶奶的孙女",
+    "schedule": [
+      "SCHOOL",
+      "SCHOOL",
+      "MARKET",
+      "MARKET"
+    ],
+    "traits": [
+      "爱哭",
+      "大喇叭"
+    ],
+    "secret": "亲眼看见奶奶被带走",
+    "want": "证明奶奶不是走丢了",
+    "alienTag": "情绪采集：S",
+    "romanceable": false,
+    "greetLine": "我叫糯米！我奶奶说糯米很黏，所以我要跟着你！",
+    "idleLine": "我没哭！是眼睛自己在下雨！"
+  },
+  {
+    "id": "RES_GUI",
+    "name": "桂奶奶",
+    "age": 76,
+    "gender": "女",
+    "role": "糯米的奶奶（第 4 天离开）",
+    "schedule": [
+      "MARKET",
+      "MARKET",
+      "LAKE",
+      "MARKET"
+    ],
+    "traits": [
+      "健忘",
+      "慈祥"
+    ],
+    "secret": "也收到过一张纸条",
+    "want": "看着糯米长大",
+    "alienTag": "回收：旧货",
+    "romanceable": false,
+    "greetLine": "小苏家的？你长得真像小苏。……啊不对，小苏是你奶奶。",
+    "idleLine": "纸条啊……我也收过一张。写的什么我忘了，就记得字很丑。"
+  },
+  {
+    "id": "RES_LINJIAN",
+    "name": "林间",
+    "age": 8,
+    "gender": "女",
+    "role": "第 5 天出现的转学生",
+    "schedule": [
+      "SCHOOL",
+      "SCHOOL",
+      "LAKE",
+      "THEATER"
+    ],
+    "traits": [
+      "安静",
+      "礼貌",
+      "吃饭慢"
+    ],
+    "secret": "用秦叔妻子童年模板做的补货人类",
+    "want": "知道自己从哪来",
+    "alienTag": "研究：S（异常）",
+    "romanceable": true,
+    "greetLine": "你好。我叫林间。……老师说我是从雾里来的，可是我不记得雾。",
+    "idleLine": "你们的梦，是从小就有的吗？"
+  },
+  {
+    "id": "RES_YE",
+    "name": "陈野",
+    "age": 10,
+    "gender": "男",
+    "role": "伐木工的儿子",
+    "schedule": [
+      "LAKE",
+      "LAKE",
+      "FOREST",
+      "LAKE"
+    ],
+    "traits": [
+      "野",
+      "讲义气"
+    ],
+    "secret": "偷偷用树枝在泥地上识字",
+    "want": "被人当回事",
+    "alienTag": "观赏：A",
+    "romanceable": true,
+    "greetLine": "喂，你踩到我的鱼了。……算了，送你。",
+    "idleLine": "学校有什么好？湖又不会考你。"
+  },
+  {
+    "id": "RES_CHENDA",
+    "name": "陈大",
+    "age": 43,
+    "gender": "男",
+    "role": "伐木工",
+    "schedule": [
+      "FOREST",
+      "FOREST",
+      "FOREST",
+      "MARKET"
+    ],
+    "traits": [
+      "暴躁",
+      "酗酒"
+    ],
+    "secret": "暗中帮森林里的人",
+    "want": "儿子别恨他",
+    "alienTag": "解剖：A",
+    "romanceable": false,
+    "greetLine": "看什么看？小孩回家去。……天要黑了。",
+    "idleLine": "酒？酒是水做的。我喝的是水。"
+  },
+  {
+    "id": "RES_DOUDOU",
+    "name": "豆豆",
+    "age": 8,
+    "gender": "男",
+    "role": "双胞胎哥哥",
+    "schedule": [
+      "SCHOOL",
+      "SCHOOL",
+      "MARKET",
+      "THEATER"
+    ],
+    "traits": [
+      "胆小",
+      "鬼点子多"
+    ],
+    "secret": "每次都是妹妹先冲",
+    "want": "永远和角角一起",
+    "alienTag": "宠物：S（成对）",
+    "romanceable": false,
+    "greetLine": "我是豆豆，她是角角。我们俩你分得清吗？分不清就对了。",
+    "idleLine": "这次的计划很完美，失败了是角角的错。"
+  },
+  {
+    "id": "RES_JIAOJIAO",
+    "name": "角角",
+    "age": 8,
+    "gender": "女",
+    "role": "双胞胎妹妹",
+    "schedule": [
+      "SCHOOL",
+      "SCHOOL",
+      "MARKET",
+      "THEATER"
+    ],
+    "traits": [
+      "莽",
+      "护短"
+    ],
+    "secret": "想要一样只属于自己的东西",
+    "want": "别人能分清她和豆豆",
+    "alienTag": "宠物：S（成对）",
+    "romanceable": false,
+    "greetLine": "我是角角。他刚才说的都是我想的。",
+    "idleLine": "谁欺负豆豆，我就去他家门口唱歌，唱到他哭。"
+  },
+  {
+    "id": "RES_WEN",
+    "name": "温老师",
+    "age": 33,
+    "gender": "女",
+    "role": "小学老师",
+    "schedule": [
+      "SCHOOL",
+      "SCHOOL",
+      "MARKET",
+      "MARKET"
+    ],
+    "traits": [
+      "温和",
+      "敏感"
+    ],
+    "secret": "偷写小说《天上的人》，写得太准",
+    "want": "和秦叔在一起，又怕对不起小葵",
+    "alienTag": "作品：A",
+    "romanceable": false,
+    "greetLine": "上课不用举手，想到什么就说。说错了也算。",
+    "idleLine": "这个问题很好。老师也不知道答案，我们一起记下来。"
+  },
+  {
+    "id": "RES_BAI",
+    "name": "白医生",
+    "age": 45,
+    "gender": "女",
+    "role": "诊所医生",
+    "schedule": [
+      "CLINIC",
+      "CLINIC",
+      "CLINIC",
+      "CLINIC"
+    ],
+    "traits": [
+      "冷淡",
+      "准确"
+    ],
+    "secret": "在记录“雾墙症”，快算出规律",
+    "want": "证明天上有东西在挑人",
+    "alienTag": "研究：S（学者）",
+    "romanceable": false,
+    "greetLine": "手伸出来。……没事。下次摔倒先护头，不要护糖。",
+    "idleLine": "我不信神。我信日期。"
+  },
+  {
+    "id": "RES_LUO",
+    "name": "罗太太",
+    "age": 62,
+    "gender": "女",
+    "role": "杂货铺老板",
+    "schedule": [
+      "MARKET",
+      "MARKET",
+      "MARKET",
+      "MARKET"
+    ],
+    "traits": [
+      "八卦",
+      "精明"
+    ],
+    "secret": "拿情报换糖",
+    "want": "有人听她把故事讲完",
+    "alienTag": "回收：旧货",
+    "romanceable": false,
+    "greetLine": "哟，灯塔家的。来，阿姨跟你说，昨天晚上……你先买颗糖。",
+    "idleLine": "我什么都知道，就是不一定说。"
+  },
+  {
+    "id": "RES_BIAO",
+    "name": "阿彪",
+    "age": 29,
+    "gender": "男",
+    "role": "小剧场老板，过气演员",
+    "schedule": [
+      "HOME_OWN",
+      "MARKET",
+      "THEATER",
+      "THEATER"
+    ],
+    "traits": [
+      "浮夸",
+      "心软"
+    ],
+    "secret": "十年前的成名作是抄的",
+    "want": "演一出自己的戏",
+    "alienTag": "食用：A",
+    "romanceable": false,
+    "greetLine": "小朋友！你有一张演员的脸！……先帮我把这箱道具搬进去。",
+    "idleLine": "掌声是我的早饭。今天还没吃。"
+  },
+  {
+    "id": "RES_LILIAN",
+    "name": "莉莉安",
+    "age": 24,
+    "gender": "女",
+    "role": "裁缝兼理发师",
+    "schedule": [
+      "MARKET",
+      "MARKET",
+      "THEATER",
+      "THEATER"
+    ],
+    "traits": [
+      "骄傲",
+      "渴望远方"
+    ],
+    "secret": "和阿彪订婚，却打算一个人走进雾墙",
+    "want": "离开糖罐",
+    "alienTag": "收藏：S（标本级）",
+    "romanceable": false,
+    "greetLine": "刘海太长了，过来。不收钱，就当练手。",
+    "idleLine": "这个镇子太小了，小到我闭着眼都能走完。"
+  },
+  {
+    "id": "RES_LAOHUI",
+    "name": "老灰",
+    "age": 78,
+    "gender": "男",
+    "role": "守林人，野生人类的头",
+    "schedule": [
+      "FOREST",
+      "FOREST",
+      "FOREST",
+      "FOREST"
+    ],
+    "traits": [
+      "沉默",
+      "警惕"
+    ],
+    "secret": "他是上一任培育员芙洛",
+    "want": "再见小苏一面，但不敢",
+    "alienTag": "公司：未识别",
+    "romanceable": false,
+    "greetLine": "回去。",
+    "idleLine": "……你家冰箱上，还贴纸条吗？"
+  },
+  {
+    "id": "RES_AJIU",
+    "name": "阿九",
+    "age": 17,
+    "gender": "女",
+    "role": "野生少女，老灰的养女",
+    "schedule": [
+      "FOREST",
+      "FOREST",
+      "LAKE",
+      "FOREST"
+    ],
+    "traits": [
+      "野",
+      "天真"
+    ],
+    "secret": "不知道天上有人",
+    "want": "去镇上看一次戏",
+    "alienTag": "观赏：A",
+    "romanceable": false,
+    "greetLine": "（学了一声布谷鸟）这个是“你好”。（又学了一声）这个是“你迷路了”。",
+    "idleLine": "天就是天啊。天上能有什么？"
+  },
+  {
+    "id": "RES_XIAOYA",
+    "name": "小哑",
+    "age": 12,
+    "gender": "男",
+    "role": "森林里不说话的孩子",
+    "schedule": [
+      "FOREST",
+      "FOREST",
+      "FOREST",
+      "FOREST"
+    ],
+    "traits": [
+      "顺从",
+      "怕人"
+    ],
+    "secret": "被卖出去又被退回的宠物，项圈上有编号",
+    "want": "有人叫他的名字",
+    "alienTag": "宠物：退货品",
+    "romanceable": false,
+    "greetLine": "（他把手里的野果放在地上，往后退了三步。）",
+    "idleLine": "（他看了看天，又低下头。）"
+  }
+]

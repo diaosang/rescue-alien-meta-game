@@ -1,0 +1,595 @@
+{
+  "const": {
+    "TURNS_PER_DAY": 10,
+    "DAYS_PER_YEAR": 4,
+    "PROLOGUE_AGE": 5,
+    "START_AGE": 8,
+    "LAST_MAIN_DAY": 40,
+    "CEREMONY_DAY": 41,
+    "START_MONEY": 60,
+    "STAT_MAX": 200,
+    "STAT_GRADE_STEP": 40,
+    "SKILL_MAX_LV": 10,
+    "SKILL_EXP_PER_LV": 15,
+    "STAMINA_MAX_CHILD_TEEN": 10,
+    "STAMINA_MAX_YOUTH_ADULT": 12,
+    "MOOD_MAX": 10,
+    "MOOD_LOW": 4,
+    "MOOD_DAY_START_TARGET": 6,
+    "FATIGUE_STAMINA": 2,
+    "TRUST_START": 50,
+    "CLOSENESS_START": 50,
+    "ORDER_PUBLIC_SLOTS": 3,
+    "ORDER_HOLD_LIMIT": 3,
+    "ORDER_INSERT_TURNS": [
+      3,
+      5,
+      7
+    ],
+    "ORDER_INSERT_CHANCE": 0.4,
+    "ORDER_REFRESH_COST": 5,
+    "REPUTATION_START": 3,
+    "RANDOM_EVENT_TURNS": [
+      2,
+      6,
+      8
+    ],
+    "RANDOM_NOTHING_WEIGHT": 4,
+    "BIG_EVENT_PER_DAY": 1,
+    "BIG_EVENT_COOLDOWN_TURNS": 2,
+    "EVENT_REPEAT_COOLDOWN_DAYS": 3,
+    "MIRACLE_CULT": 40,
+    "MIRACLE_REBEL": 70,
+    "MIRACLE_GOD": 90,
+    "PLANET_PRICE": 6000,
+    "BUYOUT_RATE": 0.6,
+    "POP_CAP": 21,
+    "RESTOCK_DELAY_DAYS": 1,
+    "PLAY_SPEED_SEC_1X": 4.0,
+    "PLAY_SPEED_SEC_3X": 1.3
+  },
+  "stages": [
+    {
+      "id": "Prologue",
+      "name": "序章",
+      "days": "0",
+      "age": "5",
+      "dailyCost": 0,
+      "staminaMax": 10
+    },
+    {
+      "id": "Child",
+      "name": "童年",
+      "days": "1–16",
+      "age": "8–11",
+      "dailyCost": 8,
+      "staminaMax": 10
+    },
+    {
+      "id": "Teen",
+      "name": "少年",
+      "days": "17–28",
+      "age": "12–14",
+      "dailyCost": 12,
+      "staminaMax": 10
+    },
+    {
+      "id": "Youth",
+      "name": "青春",
+      "days": "29–40",
+      "age": "15–17",
+      "dailyCost": 15,
+      "staminaMax": 12
+    },
+    {
+      "id": "Adult",
+      "name": "成人礼",
+      "days": "41",
+      "age": "18",
+      "dailyCost": 15,
+      "staminaMax": 12
+    }
+  ],
+  "segments": [
+    {
+      "id": "Dawn",
+      "name": "清晨",
+      "turns": "1–2"
+    },
+    {
+      "id": "Morning",
+      "name": "上午",
+      "turns": "3–4"
+    },
+    {
+      "id": "Afternoon",
+      "name": "午后",
+      "turns": "5–6"
+    },
+    {
+      "id": "Evening",
+      "name": "傍晚",
+      "turns": "7–8"
+    },
+    {
+      "id": "Night",
+      "name": "夜晚",
+      "turns": "9–10"
+    }
+  ],
+  "seasons": [
+    {
+      "id": "Spring",
+      "name": "春"
+    },
+    {
+      "id": "Summer",
+      "name": "夏"
+    },
+    {
+      "id": "Autumn",
+      "name": "秋"
+    },
+    {
+      "id": "Winter",
+      "name": "冬"
+    }
+  ],
+  "rent": [
+    {
+      "day": 4,
+      "ageAfter": 9,
+      "rent": 60
+    },
+    {
+      "day": 8,
+      "ageAfter": 10,
+      "rent": 80
+    },
+    {
+      "day": 12,
+      "ageAfter": 11,
+      "rent": 100
+    },
+    {
+      "day": 16,
+      "ageAfter": 12,
+      "rent": 130
+    },
+    {
+      "day": 20,
+      "ageAfter": 13,
+      "rent": 160
+    },
+    {
+      "day": 24,
+      "ageAfter": 14,
+      "rent": 200
+    },
+    {
+      "day": 28,
+      "ageAfter": 15,
+      "rent": 240
+    },
+    {
+      "day": 32,
+      "ageAfter": 16,
+      "rent": 290
+    },
+    {
+      "day": 36,
+      "ageAfter": 17,
+      "rent": 340
+    },
+    {
+      "day": 40,
+      "ageAfter": 18,
+      "rent": 400
+    }
+  ],
+  "audits": [
+    {
+      "id": "AUDIT_CHILD",
+      "day": 16,
+      "name": "童年考核",
+      "rule": "三选一：本阶段订单收入 ≥500 / 交付 1 件质量 ≥160 的作品 / 交出 1 名儿童居民（转为宠物单）。都不满足：罚款 100，下一年公开栏 −1"
+    },
+    {
+      "id": "AUDIT_TEEN",
+      "day": 28,
+      "name": "少年考核",
+      "rule": "二选一：已交付 1 张成年人类订单（ORD_T10 或任意致死单）/ 罚款 600。可用 SKY_DARK 熄灯整天让本次考核“信号丢失”，改为下一天重考（限 1 次）"
+    }
+  ],
+  "stats": [
+    {
+      "id": "BOD",
+      "name": "体能",
+      "desc": "健康、外出、探险、体力上限（每 50 点体力上限 +1，最多 +2）"
+    },
+    {
+      "id": "INT",
+      "name": "智力",
+      "desc": "学习、读懂订单条款、调查真相（≥120 可读公司后台）"
+    },
+    {
+      "id": "TAL",
+      "name": "才华",
+      "desc": "作品质量和价格"
+    },
+    {
+      "id": "CHA",
+      "name": "魅力",
+      "desc": "社交、表演、告白成功率、直播人气"
+    },
+    {
+      "id": "WIL",
+      "name": "心性",
+      "desc": "抗压、勇气；每 40 点意愿基线 −2（更有主见）"
+    }
+  ],
+  "skills": [
+    {
+      "id": "PAINT",
+      "name": "绘画"
+    },
+    {
+      "id": "MUSIC",
+      "name": "音乐"
+    },
+    {
+      "id": "ACTING",
+      "name": "表演"
+    },
+    {
+      "id": "CRAFT",
+      "name": "手工"
+    },
+    {
+      "id": "WRITING",
+      "name": "写作"
+    },
+    {
+      "id": "COOKING",
+      "name": "烹饪"
+    }
+  ],
+  "emotions": [
+    {
+      "id": "Happy",
+      "name": "开心",
+      "effect": "社交、创作成长 +1"
+    },
+    {
+      "id": "Curious",
+      "name": "好奇",
+      "effect": "探险、学习成长 +1；自由格更爱出门"
+    },
+    {
+      "id": "Calm",
+      "name": "平静",
+      "effect": "无修正；意愿 +5"
+    },
+    {
+      "id": "Hurt",
+      "name": "委屈",
+      "effect": "意愿 −5；日记加长"
+    },
+    {
+      "id": "Nervous",
+      "name": "紧张",
+      "effect": "表演结果方差加大：心性 ≥80 成长 ×1.5，否则 ×0.5"
+    },
+    {
+      "id": "Angry",
+      "name": "生气",
+      "effect": "体能成长 +1；与居民交互有 30% 吵架"
+    },
+    {
+      "id": "Sad",
+      "name": "难过",
+      "effect": "全部成长 ×0.5；意愿 −10"
+    },
+    {
+      "id": "Scared",
+      "name": "害怕",
+      "effect": "拒绝外出类行动；自动去找苏婆婆或好感最高的居民"
+    }
+  ],
+  "talents": [
+    {
+      "id": "TAL_PAINTER",
+      "name": "画画手",
+      "effect": "绘画类当天首次 ×1.5；画作质量 +10"
+    },
+    {
+      "id": "TAL_VOICE",
+      "name": "好嗓子",
+      "effect": "音乐类当天首次 ×1.5；演出订单报酬 +10%"
+    },
+    {
+      "id": "TAL_MEMORY",
+      "name": "过目不忘",
+      "effect": "读书、上学当天首次 ×1.5"
+    },
+    {
+      "id": "TAL_ACTOR",
+      "name": "天生演员",
+      "effect": "剧场类当天首次 ×1.5；紧张时按开心结算"
+    },
+    {
+      "id": "TAL_HANDY",
+      "name": "巧手",
+      "effect": "手工、家务当天首次 ×1.5"
+    },
+    {
+      "id": "TAL_APPETITE",
+      "name": "胃口好",
+      "effect": "休息额外 +1 体力；做饭心情 +1"
+    },
+    {
+      "id": "TAL_NIGHTOWL",
+      "name": "夜猫子",
+      "effect": "夜晚时段不计疲劳"
+    },
+    {
+      "id": "TAL_ANIMAL",
+      "name": "动物缘",
+      "effect": "动物相关意外权重 ×2"
+    },
+    {
+      "id": "TAL_UNLUCKY",
+      "name": "倒霉蛋",
+      "effect": "负面意外权重 ×1.5；打赏 ×1.5"
+    },
+    {
+      "id": "TAL_LUCKY",
+      "name": "福星",
+      "effect": "负面意外权重 ×0.5"
+    }
+  ],
+  "personality": [
+    {
+      "id": "EXT",
+      "poles": "外向(+) / 内向(−)",
+      "effect": "每点：找人玩、集市、剧场意愿 ±5；内向时读书、独处意愿 +5/点"
+    },
+    {
+      "id": "GEN",
+      "poles": "温和(+) / 强势(−)",
+      "effect": "只影响台词变体与事件默认反应"
+    },
+    {
+      "id": "RAT",
+      "poles": "理性(+) / 感性(−)",
+      "effect": "只影响台词变体；感性时委屈、难过持续 +1 回合"
+    },
+    {
+      "id": "DIS",
+      "poles": "自律(+) / 散漫(−)",
+      "effect": "自律：重复惩罚从第 4 次开始；散漫：从第 2 次开始"
+    },
+    {
+      "id": "OBE",
+      "poles": "顺从(+) / 叛逆(−)",
+      "effect": "顺从：所有安排意愿 +3/点；叛逆：上学、家务、自习意愿 −5/点"
+    },
+    {
+      "id": "OPT",
+      "poles": "乐观(+) / 悲观(−)",
+      "effect": "悲观：负面事件心情额外 −1；乐观：心情日初目标 +1"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "糖罐星",
+      "code": "Planet",
+      "desc": "公司分配给玩家的生态缸星球，编号 HX-07。玻璃罩天空，四周是雾墙。"
+    },
+    {
+      "term": "糖罐镇",
+      "code": "Town",
+      "desc": "星球上唯一的小镇，所有地点都在镇里或镇边。"
+    },
+    {
+      "term": "TA / 主培育个体",
+      "code": "OC",
+      "desc": "玩家捏出来的人类孩子。文案里用 {name} 指代，代词按设置显示他/她/TA。"
+    },
+    {
+      "term": "居民",
+      "code": "Resident",
+      "desc": "星球上另外 20 个人类，自己生活，会被订单影响。"
+    },
+    {
+      "term": "纸条",
+      "code": "Note",
+      "desc": "日程界面。贴在灯塔小屋冰箱上的一张纸，10 个格子。"
+    },
+    {
+      "term": "附言",
+      "code": "Postscript",
+      "desc": "纸条底部的一句话，每天 1 次，影响心情和亲近。"
+    },
+    {
+      "term": "回合",
+      "code": "Turn",
+      "desc": "最小时间单位，一个行动。"
+    },
+    {
+      "term": "时段",
+      "code": "Segment",
+      "desc": "两回合为一个时段：清晨、上午、午后、傍晚、夜晚。"
+    },
+    {
+      "term": "采样日",
+      "code": "Day",
+      "desc": "10 回合。每个采样日代表一个季节。"
+    },
+    {
+      "term": "跳帧",
+      "code": "Skip",
+      "desc": "两天之间的快进回顾，约 20 秒。"
+    },
+    {
+      "term": "阶段",
+      "code": "Stage",
+      "desc": "序章、童年、少年、青春、成人礼。"
+    },
+    {
+      "term": "五维",
+      "code": "Stats",
+      "desc": "体能、智力、才华、魅力、心性，0–200。"
+    },
+    {
+      "term": "专长",
+      "code": "Skills",
+      "desc": "绘画、音乐、表演、手工、写作、烹饪，1–10 级。"
+    },
+    {
+      "term": "体力",
+      "code": "Stamina",
+      "desc": "当天能做多少事。"
+    },
+    {
+      "term": "心情",
+      "code": "Mood",
+      "desc": "0–10，影响成长和意愿。另有 8 种情绪标签。"
+    },
+    {
+      "term": "意愿",
+      "code": "Will",
+      "desc": "TA 对某一格安排的意愿，0–100，玩家不可见。"
+    },
+    {
+      "term": "承诺",
+      "code": "Promise",
+      "desc": "讨价还价时玩家答应的事，到期不兑现会扣信任。"
+    },
+    {
+      "term": "锚点",
+      "code": "Anchor",
+      "desc": "捏人时写下的“TA 绝不会……”，最高优先级规则。"
+    },
+    {
+      "term": "信任 / 亲近",
+      "code": "Trust / Closeness",
+      "desc": "TA 对玩家的两条长期态度，0–100。"
+    },
+    {
+      "term": "认知阶段",
+      "code": "Cognition",
+      "desc": "TA 对“天上有人”的了解程度，0–4，只增不减。"
+    },
+    {
+      "term": "星币",
+      "code": "Credits",
+      "desc": "货币。"
+    },
+    {
+      "term": "维生费",
+      "code": "DailyCost",
+      "desc": "每天日结扣除的生活费。"
+    },
+    {
+      "term": "年租",
+      "code": "Rent",
+      "desc": "每 4 天（每次生日）交一次的星球租金。"
+    },
+    {
+      "term": "订单板",
+      "code": "OrderBoard",
+      "desc": "外星终端上的接单界面。"
+    },
+    {
+      "term": "明单 / 盲单 / 暗单 / 打赏",
+      "code": "Public / Blind / Hidden / Tip",
+      "desc": "订单的四种可见度。"
+    },
+    {
+      "term": "插单",
+      "code": "Insert",
+      "desc": "第 3、5、7 回合末可能弹出的短时限高价公开单。"
+    },
+    {
+      "term": "信誉",
+      "code": "Reputation",
+      "desc": "1–5 星，影响能否出现大单。"
+    },
+    {
+      "term": "天象",
+      "code": "Sky",
+      "desc": "玩家花星币对星球施加的干预：下雨、空投、托梦等。"
+    },
+    {
+      "term": "神迹值",
+      "code": "Miracle",
+      "desc": "0–100，镇上对“天上有人”的相信程度。"
+    },
+    {
+      "term": "名气",
+      "code": "Fame",
+      "desc": "0–100，TA 在外星观众中的知名度。"
+    },
+    {
+      "term": "估价 / 赎身价",
+      "code": "Valuation / Buyout",
+      "desc": "公司对 TA 的报价；赎身价 = 估价 × 0.6。"
+    },
+    {
+      "term": "年度抽检",
+      "code": "AnnualRecall",
+      "desc": "上司每年冬日日结自动执行的暗单：回收 1 名存量人类。"
+    },
+    {
+      "term": "补货",
+      "code": "Restock",
+      "desc": "有人离开后，公司在次日投放一名新人类填位。"
+    },
+    {
+      "term": "雾墙",
+      "code": "FogWall",
+      "desc": "星球边缘的雾，公司回收口。"
+    },
+    {
+      "term": "神谕箱",
+      "code": "OracleBox",
+      "desc": "镇长家的铁箱子，公司线人终端。"
+    },
+    {
+      "term": "观察笔记",
+      "code": "ObservationLog",
+      "desc": "玩家自己的发现，系统自动记录的现象。"
+    },
+    {
+      "term": "记事本",
+      "code": "Notebook",
+      "desc": "左页 TA 的日记，右页玩家的工作日志。"
+    },
+    {
+      "term": "纸条盒",
+      "code": "NoteBox",
+      "desc": "收藏所有纸条（含附言和回信）的盒子。"
+    },
+    {
+      "term": "心事气泡",
+      "code": "Bubble",
+      "desc": "居民头顶的想法图标，五种颜色。"
+    },
+    {
+      "term": "成人礼",
+      "code": "Ceremony",
+      "desc": "第 41 天，验收日。"
+    },
+    {
+      "term": "银河鲜活集团",
+      "code": "Company",
+      "desc": "玩家的雇主。口号“新鲜，从摇篮开始”。"
+    },
+    {
+      "term": "格鲁普主管",
+      "code": "Boss",
+      "desc": "玩家的上司，六只眼睛。"
+    }
+  ]
+}

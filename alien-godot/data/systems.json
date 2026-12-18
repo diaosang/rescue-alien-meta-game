@@ -1,0 +1,1004 @@
+{
+  "weather": [
+    {
+      "season": "春",
+      "odds": "晴 60% / 雨 30% / 雷雨 10%",
+      "fixed": "风筝节当天强制晴"
+    },
+    {
+      "season": "夏",
+      "odds": "晴 70% / 雨 15% / 雷雨 15%",
+      "fixed": "夏夜祭当晚强制晴"
+    },
+    {
+      "season": "秋",
+      "odds": "晴 65% / 雨 30% / 雷雨 5%",
+      "fixed": "丰收祭当天强制晴"
+    },
+    {
+      "season": "冬",
+      "odds": "晴 40% / 雪 45% / 雨 15%",
+      "fixed": "生日夜强制下雪（雪夜）"
+    }
+  ],
+  "weatherRules": [
+    "每天清晨为 5 个时段各掷一次天气（同一天相邻时段 70% 沿用上一时段），结果存档。",
+    "雨、雷雨：户外行动（标签 out）不可安排；已安排的改为在 LOC_MARKET 屋檐下 ACT_IDLE，无雨伞 50% 着凉。雷雨时，恐惧为“打雷”的 TA 情绪 = 害怕。",
+    "雪：户外行动可做；体力消耗 +1；首次出门触发 FIRST_TIMES.first_snow；无厚衣服 30% 着凉。",
+    "SKY_RAIN / SKY_SUN 覆盖接下来 2 个回合的天气，不改变已掷好的其余时段。",
+    "天气影响居民日程：雨天户外居民移到 LOC_MARKET；雷雨时孩子们待在家（不可遇见）。"
+  ],
+  "festivalSchedule": [
+    {
+      "id": "FES_SPRING",
+      "name": "风筝节",
+      "when": "每年春日（第 1、5、9……37 天）第 5–6 回合",
+      "loc": "LOC_LAKE"
+    },
+    {
+      "id": "FES_SUMMER",
+      "name": "夏夜祭",
+      "when": "每年夏日（第 2、6、10……38 天）第 9–10 回合",
+      "loc": "LOC_LAKE"
+    },
+    {
+      "id": "FES_AUTUMN",
+      "name": "丰收祭",
+      "when": "每年秋日（第 3、7、11……39 天）第 5–6 回合",
+      "loc": "LOC_MARKET"
+    },
+    {
+      "id": "FES_WINTER",
+      "name": "雪夜（与生日合并）",
+      "when": "每年冬日（第 4、8……40 天）第 9–10 回合",
+      "loc": "LOC_HOME"
+    }
+  ],
+  "festivalRules": [
+    "节庆当天清晨，纸条对应格子自动标“节”（可改，但改掉会让在场居民失望：同龄居民好感 −2）。",
+    "节庆格的行动替换为节庆活动 ACT_FESTIVAL，结算规则见故事线模块的 FESTIVALS 表；奖品进入库存。",
+    "节庆当天打赏基数 ×1.5（嘟嘟噜会直播），插单概率 60%。",
+    "序章固定为秋天，但不举行丰收祭。"
+  ],
+  "bubbleRules": [
+    {
+      "step": "生成",
+      "rule": "每天清晨，为每个居民按其状态生成 0–1 个气泡：有未完结故事线步骤 → 金；与某人 grudge>0 或刚吵架 → 蓝；crush=true → 粉；神迹值 ≥40 或身边有人离开 → 灰；与 TA 熟悉 ≥20 且 3 天没见 → 橙。都不满足则 50% 无气泡。"
+    },
+    {
+      "step": "显示",
+      "rule": "地图上居民头像右上角显示颜色圆点；同地点时头顶显示气泡图标。"
+    },
+    {
+      "step": "点开",
+      "rule": "TA 与居民同地点时，玩家点气泡 → 居民说气泡台词（RES_LINES.bubbles）→ 给出 2 个选项：帮忙（安排下一格与此相关的行动）/先不管。"
+    },
+    {
+      "step": "解决",
+      "rule": "橙：TA 当天找该居民玩 → 好感 +5；蓝：TA 当天分别找双方各 1 次 → 双方 grudge −1；粉：TA 当天对双方使用 SKY_MEET 或安排三人同地点 → 关系推进；灰：TA 陪伴（ACT_VISIT）→ 居民情绪恢复平静；金：推进其故事线下一步。"
+    },
+    {
+      "step": "过期",
+      "rule": "气泡 3 天未处理自动消失；蓝气泡过期时 grudge +1（吵架会长出后续，不会自己好）。"
+    }
+  ],
+  "giftRules": [
+    "送礼方式：ACT_VISIT 小互动“带零食/带一幅画”，或两回合之间从库存拖物品到同地点居民身上（不耗回合，每人每天 1 次）。",
+    "好感变化：喜欢 +8、普通 +3、讨厌 −3；画作若画的是本人 +10（沿用《火山的女儿》肖像礼物规则）。",
+    "居民的喜欢/讨厌见居民台词模块 RES_LINES.gift；送礼后播放 like_line / dislike_line。",
+    "送给已离开的居民：不可选。送给苏婆婆的画会贴在冰箱上，成为纸条旁边的固定装饰。"
+  ],
+  "restock": [
+    "居民离开后的次日清晨投放补货人类；剧本指定时投放具名角色（如第 5 天林间），否则投放无名居民 RES_NEW_n。",
+    "无名居民：随机从“阿一、小七、新新、雾生、补补、默默、晴晴、阿零”中取名（不重复），年龄 = 离开者年龄 ± 3，继承离开者的日程与工位。",
+    "无名居民没有秘密与故事线，台词使用通用模板：初见“你好。我是新来的。……我住的这间屋子，以前是谁住的？”，常用“这里的人都对我很好。好到让我有点害怕。”",
+    "认知 ≥2 时，TA 见到补货人类会说：“又来了一个。上一个去哪了，你知道的。”"
+  ],
+  "factions": [
+    {
+      "name": "纸条教",
+      "cond": "神迹值 ≥40",
+      "members": "罗太太、柳姨（若未离开）、双胞胎，以及好感 TA ≥50 的成年居民 50%",
+      "behavior": "清晨对天祈祷；罗太太卖“纸条护身符”；会在 TA 家门口放供品（糖、面包）。TA 认知 ≥2 时台词增加“他们在拜你”。"
+    },
+    {
+      "name": "反抗派",
+      "cond": "神迹值 ≥70",
+      "members": "陈大、白医生、陈野、老灰（若存活）；被卖者的亲友 100%",
+      "behavior": "夜里集会；在墙上画被划掉的眼睛；第 36 天起若成员 ≥5 且 TA 认知 ≥3、信任 <40，TA 加入 → 第 38 天清晨 END_06。"
+    },
+    {
+      "name": "两派冲突",
+      "cond": "两派同时存在",
+      "members": "—",
+      "behavior": "每 4 天触发一次争吵事件（由居民台词模块与随机事件承担）；TA 会被两边拉拢，选择影响信任和神迹值。"
+    }
+  ],
+  "fame": [
+    {
+      "source": "作品被收购（通用单）",
+      "delta": "+1"
+    },
+    {
+      "source": "演出订单（ORD_G06）",
+      "delta": "+3"
+    },
+    {
+      "source": "EVT_TREE 会说话的树",
+      "delta": "+3"
+    },
+    {
+      "source": "一缕头发（ORD_T04）揭晓",
+      "delta": "+10"
+    },
+    {
+      "source": "外星出道（ORD_Y03）",
+      "delta": "+20"
+    },
+    {
+      "source": "节庆获奖",
+      "delta": "+2"
+    },
+    {
+      "source": "打赏累计每 100 星币",
+      "delta": "+1"
+    },
+    {
+      "source": "熄灯（SKY_DARK）",
+      "delta": "当天打赏为 0，名气不变"
+    }
+  ],
+  "auction": [
+    "参与者：噗噗夫人、零博士、玛瑙馆长、咕叽，以及信誉 ≥4 时的匿名买家“？”。",
+    "每人出价 = 估价 × 系数：噗噗夫人 1.2–1.5（体能 A 以上 +0.2）；零博士 1.2–1.6（智力 A 以上 +0.2）；玛瑙 1.3–1.6（才华或魅力 A 以上 +0.2）；咕叽 1.0–1.2（名气 ≥60 +0.3）；“？” 1.5–1.8。",
+    "按出价从低到高依次播放出价台词（场景模块 SCENES.AUCTION），最后上司宣布最高价。",
+    "玩家选择“交给出价最高的买家”时，买家身份决定 END_01 的最后一句变体（被吃 / 被研究 / 被收藏 / 当宠物 / 匿名）。"
+  ],
+  "achievements": [
+    {
+      "id": "ACH_FIRST_NOTE",
+      "name": "第一张纸条",
+      "cond": "完成序章"
+    },
+    {
+      "id": "ACH_NAME",
+      "name": "它也是第一次",
+      "cond": "读到苏婆婆的遗言纸条"
+    },
+    {
+      "id": "ACH_TREE",
+      "name": "全场最好的树",
+      "cond": "在 EVT_TREE 中演一棵会说话的树"
+    },
+    {
+      "id": "ACH_HUNDRED",
+      "name": "数到一百",
+      "cond": "纸条盒里收藏 100 张纸条"
+    },
+    {
+      "id": "ACH_PHOTOS",
+      "name": "门框上的十道线",
+      "cond": "集齐 10 张生日照"
+    },
+    {
+      "id": "ACH_KEEP",
+      "name": "说话算话",
+      "cond": "一局内兑现 10 个承诺且无落空"
+    },
+    {
+      "id": "ACH_NO_SALE",
+      "name": "一个都没卖",
+      "cond": "通关且从未交付任何人身订单"
+    },
+    {
+      "id": "ACH_DARK",
+      "name": "一分钟的黑",
+      "cond": "一局内使用熄灯 10 次"
+    },
+    {
+      "id": "ACH_SECOND",
+      "name": "第二名也有名字",
+      "cond": "在丰收祭中拿第二名并去喂猫"
+    },
+    {
+      "id": "ACH_REUNION",
+      "name": "字还是那么丑",
+      "cond": "让苏婆婆和老灰重逢"
+    },
+    {
+      "id": "ACH_TRUTH",
+      "name": "你们是我的糖罐",
+      "cond": "达成 END_11"
+    },
+    {
+      "id": "ACH_HOME",
+      "name": "外星人勿进（你除外）",
+      "cond": "达成 END_02"
+    },
+    {
+      "id": "ACH_DESCEND",
+      "name": "比我想的矮",
+      "cond": "达成 END_04"
+    },
+    {
+      "id": "ACH_CHARTER",
+      "name": "负责下雨",
+      "cond": "达成 END_10"
+    },
+    {
+      "id": "ACH_ALL_STORY",
+      "name": "镇上的每一个人",
+      "cond": "一局内完成 5 条故事线"
+    },
+    {
+      "id": "ACH_FESTIVALS",
+      "name": "四季",
+      "cond": "童年期参加全部四个节庆"
+    },
+    {
+      "id": "ACH_DIARY",
+      "name": "只追加，不改写",
+      "cond": "读完一整年的日记（任意 4 天连续）"
+    },
+    {
+      "id": "ACH_FRIENDS",
+      "name": "二十个人",
+      "cond": "与 10 名居民熟悉 ≥50"
+    },
+    {
+      "id": "ACH_LOCKED",
+      "name": "锁页",
+      "cond": "TA 第一次锁上日记"
+    },
+    {
+      "id": "ACH_FIVE",
+      "name": "五岁的太阳",
+      "cond": "成人礼当天把 TA 第一张纸条的太阳图标写进前 5 格"
+    }
+  ],
+  "settings": [
+    {
+      "option": "文字速度",
+      "values": "慢 / 中 / 快 / 立即"
+    },
+    {
+      "option": "自动推进对白",
+      "values": "开 / 关（开时每句停留 2.5 秒）"
+    },
+    {
+      "option": "致死订单",
+      "values": "开 / 关（关后只保留永久离开类订单）"
+    },
+    {
+      "option": "恐怖强度",
+      "values": "标准 / 降低（雾墙、镜头、上司来访演出减弱）"
+    },
+    {
+      "option": "恋爱线",
+      "values": "开 / 关"
+    },
+    {
+      "option": "生育",
+      "values": "开 / 关"
+    },
+    {
+      "option": "TA 代词",
+      "values": "他 / 她 / TA（可随时改）"
+    },
+    {
+      "option": "音量",
+      "values": "总音量 / 缸内音乐 / 缸外音效 / 环境声"
+    },
+    {
+      "option": "全屏 / 窗口",
+      "values": "—"
+    },
+    {
+      "option": "存档槽",
+      "values": "3 个手动 + 1 个自动"
+    }
+  ],
+  "audio": [
+    {
+      "asset": "BGM_SPRING / SUMMER / AUTUMN / WINTER",
+      "desc": "缸内四季主题（原声：钢琴、口琴、木吉他、手风琴）"
+    },
+    {
+      "asset": "BGM_TERMINAL",
+      "desc": "订单终端打开时的冷色合成器 loop"
+    },
+    {
+      "asset": "BGM_CEREMONY",
+      "desc": "成人礼（钢琴独奏，结尾加入合成器）"
+    },
+    {
+      "asset": "SFX_NOTE_WRITE",
+      "desc": "写纸条的铅笔声"
+    },
+    {
+      "asset": "SFX_TURN",
+      "desc": "回合推进的轻敲声"
+    },
+    {
+      "asset": "SFX_STAT_UP",
+      "desc": "飘字（不同五维音高不同）"
+    },
+    {
+      "asset": "SFX_ORDER_NEW",
+      "desc": "新订单“叮”"
+    },
+    {
+      "asset": "SFX_ORDER_DONE",
+      "desc": "订单完成“叮”（不可逆订单用更轻、更短的一声）"
+    },
+    {
+      "asset": "SFX_TIP",
+      "desc": "打赏硬币声"
+    },
+    {
+      "asset": "SFX_SKY_*",
+      "desc": "每种天象一个从上往下的音效"
+    },
+    {
+      "asset": "SFX_DIARY_OPEN",
+      "desc": "翻纸声"
+    },
+    {
+      "asset": "AMB_RAIN / AMB_LAKE / AMB_MARKET / AMB_FOG",
+      "desc": "环境声"
+    },
+    {
+      "asset": "VO",
+      "desc": "无配音；TA 说话时播放与年龄对应的短音节（童年高、青春低）"
+    }
+  ],
+  "edgeCases": [
+    {
+      "case": "事件引用的居民已离开",
+      "rule": "跳过该事件；若属故事线则走“中断”结局；台词中的 {res} 不得指向已离开者（除日记 LOSS 与年鉴）"
+    },
+    {
+      "case": "多回合行动被插入的大事件打断",
+      "rule": "已完成回合照常结算；剩余回合保留，事件结束后继续"
+    },
+    {
+      "case": "同一回合同时满足多个大事件",
+      "rule": "按 Story > Scheduled > Consequence > Order > Random 取第一个，其余顺延到下一回合（每天最多 1 个）"
+    },
+    {
+      "case": "TA 生病时纸条安排了外出",
+      "rule": "改为在家休息；不计拒绝次数；播放“疲劳”台词"
+    },
+    {
+      "case": "TA 离家出走、外出巡演期间",
+      "rule": "纸条锁定；订单仍计时；需要 TA 本人的订单不可交付"
+    },
+    {
+      "case": "钱为负时想用天象",
+      "rule": "第二次欠租后禁用；第一次欠租期间可用但会加深欠款"
+    },
+    {
+      "case": "不可逆订单的目标在交付前离开",
+      "rule": "订单自动失效，不计信誉"
+    },
+    {
+      "case": "苏婆婆去世后",
+      "rule": "ACT_SU 变为“坐在婆婆的椅子上”（WIL+2，心情 −1）；PS_08 回复改为空白"
+    },
+    {
+      "case": "所有同龄居民都已离开",
+      "rule": "{friend} 用“婆婆”或“纸条”替代；FRIEND 类日记改用 QUIET"
+    },
+    {
+      "case": "读档到第 41 天下午",
+      "rule": "直接回到最终选项界面"
+    },
+    {
+      "case": "玩家整天留空",
+      "rule": "全部按 ACT_FREE（TA 自选）结算；连续 3 天全空触发台词“你是不是忘了我？”（童年）/“你最近很忙吧。”（少年）/“我自己过得挺好的。”（青春）"
+    },
+    {
+      "case": "时间流速 3 倍时出现小互动",
+      "rule": "自动选第一项"
+    }
+  ],
+  "balance": [
+    {
+      "point": "11 岁（第 16 天）",
+      "expect": "主修 2 项五维约 60–80，其余 20–40；主专长 4–5 级",
+      "note": "童年考核三选一应至少能满足一项"
+    },
+    {
+      "point": "14 岁（第 28 天）",
+      "expect": "主修 2 项约 100–130，其余 50–70；主专长 6–7 级",
+      "note": "估价约 1500–2000"
+    },
+    {
+      "point": "18 岁（第 41 天）",
+      "expect": "主修 2 项约 160–200，其余 80–110；主专长 8–10 级",
+      "note": "估价约 2500–3500，赎身价 1500–2100"
+    },
+    {
+      "point": "星币（不卖人、每天 3 格订单）",
+      "expect": "第 16 天约 280，第 28 天约 440，第 40 天约 600",
+      "note": "付得起房租，赎不起"
+    },
+    {
+      "point": "星币（每天 4 格订单 + 剧情单）",
+      "expect": "第 40 天约 3900",
+      "note": "可赎身，TA 成长偏慢"
+    }
+  ],
+  "locKeys": [
+    {
+      "kind": "行动反应",
+      "fmt": "LINE_{ACT}_{STAGE}_{GOOD|LOW}_{n}（n=1,2）"
+    },
+    {
+      "kind": "事件对白",
+      "fmt": "EVT_{ID}_L{n}；选项 EVT_{ID}_C{n}；回应 EVT_{ID}_C{n}_R{m}"
+    },
+    {
+      "kind": "居民台词",
+      "fmt": "RES_{ID}_{TIER}_{n} / RES_{ID}_BUBBLE_{COLOR} / RES_{ID}_ASK / RES_{ID}_GIFT_{LIKE|DISLIKE}"
+    },
+    {
+      "kind": "订单",
+      "fmt": "ORD_{ID}_TITLE / ORD_{ID}_TEXT / ORD_{ID}_FOLLOW_{DELIVER|REJECT|EXPIRE|LATER}"
+    },
+    {
+      "kind": "日记",
+      "fmt": "DIARY_{TAG}_{STAGE}_{n}"
+    },
+    {
+      "kind": "回信",
+      "fmt": "REPLY_{TAG}_{STAGE}_{n}"
+    },
+    {
+      "kind": "UI",
+      "fmt": "ui_*（见 12.15）"
+    }
+  ],
+  "debug": [
+    "跳到指定天/回合（跳过时按“全部自由”快速结算）。",
+    "修改：星币、五维、专长经验、信任、亲近、认知、神迹值、名气、信誉、任意 flag。",
+    "立即触发任意事件 ID（忽略条件）；生成任意订单 ID；推进任意故事线一步。",
+    "让任意居民离开 / 复活；设置任意两人关系字段。",
+    "直接进入任意结局；显示当天随机种子与调用计数。",
+    "文案检查模式：每句台词旁显示其 key，未找到 key 的标红。"
+  ],
+  "flags": [
+    {
+      "flag": "ajiu_theater",
+      "usedIn": "EVT_RND_AJIU_BIRD"
+    },
+    {
+      "flag": "ally",
+      "usedIn": "EVT_DO_YOU_SELL、成人礼选项"
+    },
+    {
+      "flag": "ans0_nofood",
+      "usedIn": "EVT_PROLOGUE_END"
+    },
+    {
+      "flag": "ans0_secret",
+      "usedIn": "EVT_PROLOGUE_END"
+    },
+    {
+      "flag": "ans0_star",
+      "usedIn": "EVT_PROLOGUE_END"
+    },
+    {
+      "flag": "ans_friend",
+      "usedIn": "EVT_WHO_ARE_YOU"
+    },
+    {
+      "flag": "ans_mom",
+      "usedIn": "EVT_WHO_ARE_YOU"
+    },
+    {
+      "flag": "ans_none",
+      "usedIn": "EVT_WHO_ARE_YOU"
+    },
+    {
+      "flag": "ans_sky",
+      "usedIn": "EVT_WHO_ARE_YOU"
+    },
+    {
+      "flag": "ant_research",
+      "usedIn": "EVT_ANT"
+    },
+    {
+      "flag": "asked_sell",
+      "usedIn": "EVT_DO_YOU_SELL"
+    },
+    {
+      "flag": "bai_oracle",
+      "usedIn": "EVT_ORACLE、EVT_SL02_FATHER_SON、SL_02"
+    },
+    {
+      "flag": "believe_nuomi",
+      "usedIn": "EVT_NUOMI_SAW、EVT_RND_CHECKUP、EVT_RND_NUOMI_PAPER、EVT_SL04_CALENDAR、SL_04"
+    },
+    {
+      "flag": "biao_promise_role",
+      "usedIn": "EVT_EMPTY_SEAT、EVT_TREE"
+    },
+    {
+      "flag": "biao_writing",
+      "usedIn": "EVT_LILIAN_BREAKUP、EVT_SL05_LEAVING、EVT_SL05_REHEARSAL、SL_05"
+    },
+    {
+      "flag": "bottle_kept",
+      "usedIn": "EVT_RND_BOTTLE"
+    },
+    {
+      "flag": "bottle_lin",
+      "usedIn": "EVT_RND_BOTTLE、EVT_RND_RAIN_EAVES"
+    },
+    {
+      "flag": "bottle_reply",
+      "usedIn": "EVT_RND_BOTTLE"
+    },
+    {
+      "flag": "box_hidden",
+      "usedIn": "EVT_OPEN_BOX"
+    },
+    {
+      "flag": "camera_found",
+      "usedIn": "EVT_CAMERA_FOUND"
+    },
+    {
+      "flag": "chain_",
+      "usedIn": "EVT_ANT_FIGHT、EVT_BEAD_LOST"
+    },
+    {
+      "flag": "crush_asked",
+      "usedIn": "EVT_CRUSH"
+    },
+    {
+      "flag": "crush_brave",
+      "usedIn": "EVT_CRUSH"
+    },
+    {
+      "flag": "cry_streamed",
+      "usedIn": "ORD_C02"
+    },
+    {
+      "flag": "descend_know",
+      "usedIn": "EVT_LAOHUI_TRUTH、成人礼选项"
+    },
+    {
+      "flag": "dog",
+      "usedIn": "EVT_RND_STRAY_DOG"
+    },
+    {
+      "flag": "doll",
+      "usedIn": "EVT_RND_SKY_AD、EVT_SL09_SKY_AD、ORD_T04、SL_09"
+    },
+    {
+      "flag": "dudu_angry",
+      "usedIn": "EVT_RND_DUDU_VOTE"
+    },
+    {
+      "flag": "fes_autumn_rain",
+      "usedIn": "EVT_FES_AUTUMN_TEEN"
+    },
+    {
+      "flag": "fes_summer_peek",
+      "usedIn": "EVT_FES_SUMMER_YOUTH"
+    },
+    {
+      "flag": "fes_summer_respect",
+      "usedIn": "EVT_FES_SUMMER_YOUTH"
+    },
+    {
+      "flag": "fes_winter_note",
+      "usedIn": "EVT_FES_WINTER_YOUTH"
+    },
+    {
+      "flag": "hair_cut",
+      "usedIn": "EVT_RND_DUDU_VOTE"
+    },
+    {
+      "flag": "heard_laohui",
+      "usedIn": "ACT_EXPLORE、EVT_LAOHUI_TRUTH、EVT_SL10_TREE_CHAR、SL_10"
+    },
+    {
+      "flag": "heard_oracle_box",
+      "usedIn": "ACT_NIGHTWALK"
+    },
+    {
+      "flag": "honest",
+      "usedIn": "EVT_DO_YOU_SELL、成人礼选项"
+    },
+    {
+      "flag": "kui_knows_tell",
+      "usedIn": "EVT_BEAD_LOST"
+    },
+    {
+      "flag": "lala_friend",
+      "usedIn": "EVT_RND_LALA_VISIT"
+    },
+    {
+      "flag": "lala_wrapper",
+      "usedIn": "EVT_RND_LALA_VISIT"
+    },
+    {
+      "flag": "nuomi_saw_done",
+      "usedIn": "EVT_NUOMI_SAW"
+    },
+    {
+      "flag": "oc_investigate",
+      "usedIn": "EVT_DO_YOU_SELL"
+    },
+    {
+      "flag": "oc_rebel",
+      "usedIn": "EVT_RND_REBEL_MEETING"
+    },
+    {
+      "flag": "play_sky",
+      "usedIn": "EVT_PLAY_PREMIERE、EVT_RND_BIAO_REHEARSAL"
+    },
+    {
+      "flag": "promise_leave_together",
+      "usedIn": "EVT_RND_ROOF_NIGHT"
+    },
+    {
+      "flag": "pupu_knows_su",
+      "usedIn": "ORD_C03"
+    },
+    {
+      "flag": "ran_away",
+      "usedIn": "EVT_RUNAWAY"
+    },
+    {
+      "flag": "rebel_grow",
+      "usedIn": "EVT_RND_REBEL_MEETING"
+    },
+    {
+      "flag": "reported_lala",
+      "usedIn": "EVT_RND_LALA_VISIT"
+    },
+    {
+      "flag": "saw_collar",
+      "usedIn": "ACT_EXPLORE、EVT_RND_XIAOYA_FRUIT、EVT_SL08_COLLAR、SL_08"
+    },
+    {
+      "flag": "sl01_asked",
+      "usedIn": "EVT_SL01_EXTRA_BREAD"
+    },
+    {
+      "flag": "sl01_dinner",
+      "usedIn": "EVT_SL01_FAMILY_DINNER、SL_01"
+    },
+    {
+      "flag": "sl01_linjian_seen",
+      "usedIn": "EVT_SL01_LINJIAN_FACE"
+    },
+    {
+      "flag": "sl01_push",
+      "usedIn": "EVT_SL01_RAIN_TALK、SL_01"
+    },
+    {
+      "flag": "sl01_push_kui",
+      "usedIn": "EVT_SL01_RAIN_TALK"
+    },
+    {
+      "flag": "sl01_rain_seen",
+      "usedIn": "EVT_SL01_RAIN_TALK、SL_01"
+    },
+    {
+      "flag": "sl01_secret_kept",
+      "usedIn": "EVT_SL01_RAIN_TALK"
+    },
+    {
+      "flag": "sl01_started",
+      "usedIn": "EVT_SL01_EXTRA_BREAD、EVT_SL01_RAIN_TALK、SL_01"
+    },
+    {
+      "flag": "sl02_complicit",
+      "usedIn": "EVT_SL02_FATHER_SON、SL_02"
+    },
+    {
+      "flag": "sl02_expose",
+      "usedIn": "EVT_SL02_FATHER_SON、EVT_SL02_TOWN_MEETING、SL_02"
+    },
+    {
+      "flag": "sl02_flee",
+      "usedIn": "EVT_SL02_FATHER_SON、SL_02"
+    },
+    {
+      "flag": "sl02_peeked",
+      "usedIn": "EVT_SL02_HUM"
+    },
+    {
+      "flag": "sl02_started",
+      "usedIn": "EVT_SL02_HUM"
+    },
+    {
+      "flag": "sl02_stood",
+      "usedIn": "EVT_SL02_TOWN_MEETING"
+    },
+    {
+      "flag": "sl03_both",
+      "usedIn": "EVT_SL03_WHO_AM_I"
+    },
+    {
+      "flag": "sl03_fight",
+      "usedIn": "EVT_SL03_OWN_THING、EVT_SL03_WHO_AM_I、SL_03"
+    },
+    {
+      "flag": "sl03_own",
+      "usedIn": "EVT_SL03_OWN_THING、SL_03"
+    },
+    {
+      "flag": "sl03_side_jiao",
+      "usedIn": "EVT_SL03_WHO_AM_I"
+    },
+    {
+      "flag": "sl03_started",
+      "usedIn": "EVT_SL03_SWAP"
+    },
+    {
+      "flag": "sl03_tell_apart",
+      "usedIn": "EVT_SL03_SWAP"
+    },
+    {
+      "flag": "sl04_gui",
+      "usedIn": "EVT_SL04_NEWSPAPER"
+    },
+    {
+      "flag": "sl04_hand",
+      "usedIn": "EVT_SL04_NEWSPAPER"
+    },
+    {
+      "flag": "sl04_hid",
+      "usedIn": "EVT_SL04_CELLAR、SL_04"
+    },
+    {
+      "flag": "sl04_predicted",
+      "usedIn": "EVT_SL04_CELLAR、EVT_SL04_NEWSPAPER、SL_04"
+    },
+    {
+      "flag": "sl04_started",
+      "usedIn": "EVT_SL04_CALENDAR"
+    },
+    {
+      "flag": "sl04_team",
+      "usedIn": "EVT_SL04_CALENDAR、EVT_SL04_NEWSPAPER、SL_04"
+    },
+    {
+      "flag": "sl05_adlib",
+      "usedIn": "EVT_SL05_PREMIERE"
+    },
+    {
+      "flag": "sl05_asked",
+      "usedIn": "EVT_SL05_PLAGIARISM"
+    },
+    {
+      "flag": "sl05_knows",
+      "usedIn": "EVT_SL05_PLAGIARISM"
+    },
+    {
+      "flag": "sl05_leaving_done",
+      "usedIn": "EVT_SL05_LEAVING、SL_05"
+    },
+    {
+      "flag": "sl05_lied",
+      "usedIn": "EVT_SL05_LEAVING"
+    },
+    {
+      "flag": "sl05_line_come",
+      "usedIn": "EVT_SL05_REHEARSAL"
+    },
+    {
+      "flag": "sl05_line_go",
+      "usedIn": "EVT_SL05_REHEARSAL"
+    },
+    {
+      "flag": "sl05_line_open",
+      "usedIn": "EVT_SL05_REHEARSAL"
+    },
+    {
+      "flag": "sl05_premiere",
+      "usedIn": "EVT_SL05_PREMIERE、SL_05"
+    },
+    {
+      "flag": "sl05_rehearsed",
+      "usedIn": "EVT_SL05_PREMIERE、EVT_SL05_REHEARSAL、SL_05"
+    },
+    {
+      "flag": "sl05_sold_script",
+      "usedIn": "EVT_SL05_PLAGIARISM"
+    },
+    {
+      "flag": "sl05_started",
+      "usedIn": "EVT_SL05_PLAGIARISM"
+    },
+    {
+      "flag": "sl05_told_biao",
+      "usedIn": "EVT_SL05_LEAVING"
+    },
+    {
+      "flag": "sl05_warned",
+      "usedIn": "EVT_SL05_LEAVING"
+    },
+    {
+      "flag": "sl06_oc_wrote",
+      "usedIn": "EVT_SL06_LAST_CHAPTER、SL_06"
+    },
+    {
+      "flag": "sl06_page",
+      "usedIn": "EVT_SL06_DRAFT"
+    },
+    {
+      "flag": "sl06_read",
+      "usedIn": "EVT_SL06_DRAFT"
+    },
+    {
+      "flag": "sl06_read_sky",
+      "usedIn": "EVT_SL06_LAST_CHAPTER、SL_06"
+    },
+    {
+      "flag": "sl06_saved",
+      "usedIn": "EVT_SL06_CONFISCATE、EVT_SL06_LAST_CHAPTER、SL_06"
+    },
+    {
+      "flag": "sl06_started",
+      "usedIn": "EVT_SL06_CONFISCATE、EVT_SL06_DRAFT、EVT_SL06_TOO_ACCURATE、SL_06"
+    },
+    {
+      "flag": "sl06_streamed",
+      "usedIn": "EVT_SL06_CONFISCATE、EVT_SL06_TOO_ACCURATE、SL_06"
+    },
+    {
+      "flag": "sl06_taken",
+      "usedIn": "EVT_SL06_CONFISCATE、SL_06"
+    },
+    {
+      "flag": "sl07_father_known",
+      "usedIn": "EVT_SL07_GUARD、EVT_SL07_SACKS、SL_07"
+    },
+    {
+      "flag": "sl07_filmed",
+      "usedIn": "EVT_SL07_SACKS"
+    },
+    {
+      "flag": "sl07_fogwalk",
+      "usedIn": "EVT_SL07_AXE、SL_07"
+    },
+    {
+      "flag": "sl07_follow",
+      "usedIn": "EVT_SL07_FOLLOW、EVT_SL07_SACKS、SL_07"
+    },
+    {
+      "flag": "sl07_secret",
+      "usedIn": "EVT_SL07_SACKS"
+    },
+    {
+      "flag": "sl07_seen",
+      "usedIn": "EVT_SL07_SACKS、EVT_SL08_COLLAR、SL_08"
+    },
+    {
+      "flag": "sl07_stopped",
+      "usedIn": "EVT_SL07_AXE"
+    },
+    {
+      "flag": "sl08_collar_off",
+      "usedIn": "EVT_SL08_COLLAR"
+    },
+    {
+      "flag": "sl08_met",
+      "usedIn": "EVT_SL08_COLLAR、EVT_SL08_GUJI_LETTER、EVT_SL08_NAME、EVT_SL10_TREE_CHAR、SL_08、SL_10"
+    },
+    {
+      "flag": "sl08_named",
+      "usedIn": "EVT_SL08_FIRST_WORD、EVT_SL08_NAME、SL_08"
+    },
+    {
+      "flag": "sl08_num_name",
+      "usedIn": "EVT_SL08_NAME"
+    },
+    {
+      "flag": "sl08_refused",
+      "usedIn": "EVT_SL08_GUJI_LETTER"
+    },
+    {
+      "flag": "sl08_self_named",
+      "usedIn": "EVT_SL08_NAME"
+    },
+    {
+      "flag": "sl08_sold",
+      "usedIn": "EVT_SL08_GUJI_LETTER、SL_08"
+    },
+    {
+      "flag": "sl09_delete",
+      "usedIn": "EVT_SL09_FAN_LETTER、SL_09"
+    },
+    {
+      "flag": "sl09_own_doll",
+      "usedIn": "EVT_SL09_KNOCKOFF"
+    },
+    {
+      "flag": "sl09_reply",
+      "usedIn": "EVT_SL09_FAN_LETTER、SL_09"
+    },
+    {
+      "flag": "sl09_seen",
+      "usedIn": "EVT_SL09_FAN_LETTER、EVT_SL09_KNOCKOFF、EVT_SL09_SKY_AD、SL_09"
+    },
+    {
+      "flag": "sl09_sign",
+      "usedIn": "EVT_SL09_KNOCKOFF、SL_09"
+    },
+    {
+      "flag": "sl09_stop",
+      "usedIn": "EVT_SL09_KNOCKOFF、SL_09"
+    },
+    {
+      "flag": "sl10_delivered",
+      "usedIn": "EVT_SL10_LAST_NOTE、SL_10"
+    },
+    {
+      "flag": "sl10_kept",
+      "usedIn": "EVT_SL10_LAST_NOTE"
+    },
+    {
+      "flag": "sl10_near",
+      "usedIn": "EVT_SL10_SU_STORY"
+    },
+    {
+      "flag": "sl10_old",
+      "usedIn": "EVT_SL10_SU_STORY"
+    },
+    {
+      "flag": "sl10_su_story",
+      "usedIn": "EVT_SL10_SU_STORY、EVT_SL10_TREE_CHAR、SL_10"
+    },
+    {
+      "flag": "sl10_tree",
+      "usedIn": "EVT_SL10_TREE_CHAR"
+    },
+    {
+      "flag": "sold_cat_video",
+      "usedIn": "EVT_SECOND_PLACE"
+    },
+    {
+      "flag": "su_laohui_reunited",
+      "usedIn": "EVT_REUNION、EVT_SL10_LAST_NOTE、EVT_SU_DEATH、SL_10、成人礼选项"
+    },
+    {
+      "flag": "su_told",
+      "usedIn": "EVT_OPEN_BOX、EVT_SL10_SU_STORY、SL_10"
+    },
+    {
+      "flag": "tooth_sold",
+      "usedIn": "EVT_TOOTH_FAIRY"
+    },
+    {
+      "flag": "town_vote_play",
+      "usedIn": "EVT_PLAY_PREMIERE"
+    },
+    {
+      "flag": "truth_flo",
+      "usedIn": "EVT_LAOHUI_TRUTH、ORD_Y05、成人礼选项"
+    },
+    {
+      "flag": "twins_owe",
+      "usedIn": "EVT_RND_TWINS_PRANK"
+    },
+    {
+      "flag": "two_hats",
+      "usedIn": "EVT_SL03_ONE_SHOE、EVT_TWO_HATS、ORD_C05、SL_03"
+    },
+    {
+      "flag": "warn_chen",
+      "usedIn": "EVT_ORACLE、EVT_SL02_FATHER_SON、EVT_SL07_GUARD、EVT_SL07_SACKS、SL_02、SL_07"
+    },
+    {
+      "flag": "ye_reading",
+      "usedIn": "EVT_RND_YE_FIGHT"
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+[
+  {
+    "id": "ACT_READ",
+    "name": "读书",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Child",
+    "cost": "1,1",
+    "gain": "INT+2",
+    "skill": "—",
+    "output": "—",
+    "micro": "选书：故事书 / 图鉴 / 字典",
+    "tags": [
+      "study",
+      "quiet"
+    ]
+  },
+  {
+    "id": "ACT_DRAW",
+    "name": "画画",
+    "location": "LOC_HOME / LOC_LAKE",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Prologue",
+    "cost": "1,1",
+    "gain": "TAL+2",
+    "skill": "PAINT+3",
+    "output": "ITEM_ART",
+    "micro": "挑颜色；挑画谁（在场的人 / 想起的人 / 猫）",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "ACT_MUSIC",
+    "name": "唱歌练琴",
+    "location": "LOC_HOME / LOC_THEATER",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Child",
+    "cost": "1,1",
+    "gain": "TAL+1 CHA+1",
+    "skill": "MUSIC+3",
+    "output": "ITEM_SONG",
+    "micro": "唱什么：老歌 / 自己编 / 学鸟叫",
+    "tags": [
+      "art",
+      "loud"
+    ]
+  },
+  {
+    "id": "ACT_CRAFT",
+    "name": "做手工",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Child",
+    "cost": "1,0",
+    "gain": "TAL+1 BOD+1",
+    "skill": "CRAFT+3",
+    "output": "ITEM_CRAFT",
+    "micro": "用什么：瓶盖 / 纸 / 零件",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "ACT_WRITE",
+    "name": "写东西",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Child",
+    "cost": "0,1",
+    "gain": "INT+1 TAL+1",
+    "skill": "WRITING+3",
+    "output": "ITEM_STORY",
+    "micro": "写给谁：日记 / 信 / 故事",
+    "tags": [
+      "art",
+      "quiet"
+    ]
+  },
+  {
+    "id": "ACT_COOK",
+    "name": "做饭",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Child",
+    "cost": "1,0",
+    "gain": "BOD+1",
+    "skill": "COOKING+3",
+    "output": "ITEM_DISH",
+    "micro": "放不放糖；做给谁",
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "ACT_CHORE",
+    "name": "家务",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Child",
+    "cost": "1,0",
+    "gain": "BOD+2",
+    "skill": "—",
+    "output": "20% 旧物",
+    "micro": "收拾哪里：阁楼 / 床底 / 门后",
+    "tags": [
+      "home",
+      "chore"
+    ]
+  },
+  {
+    "id": "ACT_IDLE",
+    "name": "发呆",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Prologue",
+    "cost": "0,-1",
+    "gain": "WIL+2",
+    "skill": "—",
+    "output": "—",
+    "micro": "—",
+    "tags": [
+      "quiet"
+    ]
+  },
+  {
+    "id": "ACT_SU",
+    "name": "陪苏婆婆",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Prologue",
+    "cost": "0,-1",
+    "gain": "WIL+1",
+    "skill": "—",
+    "output": "—",
+    "micro": "听故事 / 帮她穿针 / 一起晒太阳",
+    "tags": [
+      "home",
+      "social"
+    ]
+  },
+  {
+    "id": "ACT_REST",
+    "name": "休息",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Prologue",
+    "cost": "-3,-1",
+    "gain": "—",
+    "skill": "—",
+    "output": "—",
+    "micro": "盖被子（免费）/ 托梦（天象）",
+    "tags": [
+      "rest"
+    ]
+  },
+  {
+    "id": "ACT_SCHOOL",
+    "name": "上学",
+    "location": "LOC_SCHOOL",
+    "turns": 2,
+    "segment": "清晨或上午整段",
+    "minStage": "Child",
+    "cost": "1,1 每回合",
+    "gain": "INT+2 CHA+1 每回合",
+    "skill": "—",
+    "output": "—",
+    "micro": "举不举手；坐谁旁边",
+    "tags": [
+      "study",
+      "social",
+      "school"
+    ]
+  },
+  {
+    "id": "ACT_MARKET",
+    "name": "去集市",
+    "location": "LOC_MARKET",
+    "turns": 1,
+    "segment": "上午–傍晚",
+    "minStage": "Child",
+    "cost": "1,0",
+    "gain": "CHA+1",
+    "skill": "—",
+    "output": "购物入口",
+    "micro": "逛哪：面包店 / 杂货铺 / 布告栏",
+    "tags": [
+      "out",
+      "social"
+    ]
+  },
+  {
+    "id": "ACT_THEATER",
+    "name": "去剧场",
+    "location": "LOC_THEATER",
+    "turns": 1,
+    "segment": "午后–夜晚",
+    "minStage": "Child",
+    "cost": "1,1",
+    "gain": "CHA+1",
+    "skill": "ACTING+3",
+    "output": "—",
+    "micro": "看排练 / 上台试 / 帮忙拉幕",
+    "tags": [
+      "out",
+      "art",
+      "loud"
+    ]
+  },
+  {
+    "id": "ACT_LAKE",
+    "name": "去镜湖",
+    "location": "LOC_LAKE",
+    "turns": 1,
+    "segment": "清晨–傍晚",
+    "minStage": "Child",
+    "cost": "1,0",
+    "gain": "BOD+2",
+    "skill": "—",
+    "output": "30% 鱼或漂流瓶",
+    "micro": "收线时机；下不下水；抬不抬头",
+    "tags": [
+      "out"
+    ]
+  },
+  {
+    "id": "ACT_CLINIC",
+    "name": "去诊所帮忙",
+    "location": "LOC_CLINIC",
+    "turns": 1,
+    "segment": "上午–傍晚",
+    "minStage": "Child",
+    "cost": "1,0",
+    "gain": "INT+1 WIL+1",
+    "skill": "—",
+    "output": "—",
+    "micro": "递药 / 抄病历 / 看白医生写字",
+    "tags": [
+      "out",
+      "study"
+    ]
+  },
+  {
+    "id": "ACT_HELP",
+    "name": "帮工",
+    "location": "LOC_MARKET / LOC_THEATER",
+    "turns": 2,
+    "segment": "上午–傍晚",
+    "minStage": "Child",
+    "cost": "1,1 每回合",
+    "gain": "BOD+1 或 CHA+1 每回合",
+    "skill": "—",
+    "output": "TA 存款 +5",
+    "micro": "—",
+    "tags": [
+      "out",
+      "work"
+    ]
+  },
+  {
+    "id": "ACT_JOB",
+    "name": "兼职",
+    "location": "LOC_MARKET / LOC_THEATER / LOC_CLINIC",
+    "turns": 2,
+    "segment": "上午–傍晚",
+    "minStage": "Teen",
+    "cost": "1,1 每回合",
+    "gain": "BOD+1 CHA+1 每回合",
+    "skill": "—",
+    "output": "TA 存款 +15",
+    "micro": "—",
+    "tags": [
+      "out",
+      "work"
+    ]
+  },
+  {
+    "id": "ACT_EXPLORE",
+    "name": "森林探险",
+    "location": "LOC_FOREST",
+    "turns": 3,
+    "segment": "连续 3 回合，第 1 回合须在午后前",
+    "minStage": "Child",
+    "cost": "1,0 每回合",
+    "gain": "BOD+1 WIL+1 每回合",
+    "skill": "—",
+    "output": "见探险表",
+    "micro": "每回合一个选择",
+    "tags": [
+      "out",
+      "adventure"
+    ]
+  },
+  {
+    "id": "ACT_VISIT",
+    "name": "找人玩",
+    "location": "目标所在地",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Prologue",
+    "cost": "0,-1",
+    "gain": "CHA+1",
+    "skill": "—",
+    "output": "关系 +",
+    "micro": "带什么：零食 / 画 / 空手",
+    "tags": [
+      "out",
+      "social"
+    ]
+  },
+  {
+    "id": "ACT_NIGHTWALK",
+    "name": "夜游",
+    "location": "任意外景",
+    "turns": 1,
+    "segment": "夜晚",
+    "minStage": "Teen",
+    "cost": "1,0",
+    "gain": "WIL+2",
+    "skill": "—",
+    "output": "15% 遇险",
+    "micro": "—",
+    "tags": [
+      "out",
+      "adventure"
+    ]
+  },
+  {
+    "id": "ACT_STUDY",
+    "name": "自习",
+    "location": "LOC_HOME",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Youth",
+    "cost": "1,2",
+    "gain": "INT+3",
+    "skill": "—",
+    "output": "—",
+    "micro": "—",
+    "tags": [
+      "study"
+    ]
+  },
+  {
+    "id": "ACT_DATE",
+    "name": "约会",
+    "location": "恋人所在地",
+    "turns": 1,
+    "segment": "午后–夜晚",
+    "minStage": "Youth",
+    "cost": "0,-2",
+    "gain": "CHA+1",
+    "skill": "—",
+    "output": "恋爱关系 +",
+    "micro": "去哪：湖边 / 剧场 / 屋顶",
+    "tags": [
+      "out",
+      "social",
+      "romance"
+    ]
+  },
+  {
+    "id": "ACT_ORDER",
+    "name": "订单工作",
+    "location": "订单指定",
+    "turns": "1–3",
+    "segment": "订单指定",
+    "minStage": "Child",
+    "cost": "订单指定",
+    "gain": "订单指定",
+    "skill": "订单指定",
+    "output": "订单交付物",
+    "micro": "订单指定",
+    "tags": [
+      "order"
+    ]
+  },
+  {
+    "id": "ACT_FREE",
+    "name": "自由",
+    "location": "TA 决定",
+    "turns": 1,
+    "segment": "任意",
+    "minStage": "Prologue",
+    "cost": "按实际行动",
+    "gain": "按实际行动",
+    "skill": "按实际行动",
+    "output": "按实际行动",
+    "micro": "不能干预",
+    "tags": [
+      "free"
+    ]
+  }
+]

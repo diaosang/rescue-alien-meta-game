@@ -1,0 +1,58 @@
+[
+  {
+    "id": "SKY_RAIN",
+    "name": "下雨",
+    "price": 10,
+    "effect": "下 2 回合雨：户外行动不可选，躲雨偶遇 +1",
+    "miracle": 0
+  },
+  {
+    "id": "SKY_SUN",
+    "name": "放晴",
+    "price": 10,
+    "effect": "取消下雨",
+    "miracle": 0
+  },
+  {
+    "id": "SKY_DROP",
+    "name": "空投",
+    "price": "物品价 + 5",
+    "effect": "一件物品从天而降到 TA 所在地",
+    "miracle": 3
+  },
+  {
+    "id": "SKY_DREAM",
+    "name": "托梦",
+    "price": 30,
+    "effect": "选一人与一段梦（警告 / 安慰 / 暗示），次日生效",
+    "miracle": 2
+  },
+  {
+    "id": "SKY_DARK",
+    "name": "熄灯",
+    "price": 20,
+    "effect": "接下来 2 回合天黑：直播与监控暂停，打赏为 0，孩子害怕",
+    "miracle": 2
+  },
+  {
+    "id": "SKY_MEET",
+    "name": "制造偶遇",
+    "price": 15,
+    "effect": "指定两人下一回合出现在同一地点",
+    "miracle": 1
+  },
+  {
+    "id": "SKY_FREEZE",
+    "name": "暂停一个人",
+    "price": 50,
+    "effect": "第 17 天解锁。指定居民静止 1 回合；有目击者时神迹值额外 +5",
+    "miracle": 8
+  },
+  {
+    "id": "SKY_ERASE",
+    "name": "删除记忆",
+    "price": 0,
+    "effect": "第 29 天解锁（公司福利）。认知阶段归零，日记出现乱码页",
+    "miracle": 0
+  }
+]

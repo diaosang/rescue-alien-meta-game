@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SHOP_UMBRELLA",
+    "name": "雨伞",
+    "price": 8,
+    "effect": "下雨外出不淋湿（不会着凉）"
+  },
+  {
+    "id": "SHOP_MEDICINE",
+    "name": "药",
+    "price": 6,
+    "effect": "治好着凉或生病"
+  },
+  {
+    "id": "SHOP_CANDY",
+    "name": "糖",
+    "price": 2,
+    "effect": "送人：好感 +3；自己吃：心情 +1"
+  },
+  {
+    "id": "SHOP_GIFTBOX",
+    "name": "小礼物",
+    "price": 5,
+    "effect": "送人：好感 +5"
+  },
+  {
+    "id": "SHOP_PAINTSET",
+    "name": "好一点的颜料",
+    "price": 30,
+    "effect": "画画 PAINT 经验 +1；画作质量 +5"
+  },
+  {
+    "id": "SHOP_HARMONICA",
+    "name": "旧口琴",
+    "price": 25,
+    "effect": "唱歌练琴 MUSIC 经验 +1"
+  },
+  {
+    "id": "SHOP_SHELF",
+    "name": "小书架",
+    "price": 24,
+    "effect": "读书 INT 额外 +1"
+  },
+  {
+    "id": "SHOP_BED",
+    "name": "新床",
+    "price": 18,
+    "effect": "休息额外 +1 体力；首次使用触发 EVT_NEW_BED"
+  },
+  {
+    "id": "SHOP_CLOTHES_1",
+    "name": "黄雨衣",
+    "price": 15,
+    "effect": "换装；首次穿上心情 +2"
+  },
+  {
+    "id": "SHOP_CLOTHES_2",
+    "name": "背带裤",
+    "price": 15,
+    "effect": "换装；首次穿上心情 +2"
+  },
+  {
+    "id": "SHOP_CLOTHES_3",
+    "name": "白衬衫",
+    "price": 20,
+    "effect": "换装（少年起解锁）；青春期 TA 可能拒穿"
+  },
+  {
+    "id": "SHOP_TEXTBOOK",
+    "name": "外星函授教材",
+    "price": 40,
+    "effect": "一次性 INT +8；TA 会问书里为什么有“可食用部分”一章"
+  }
+]

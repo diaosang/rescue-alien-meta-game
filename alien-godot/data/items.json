@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ITEM_ART",
+    "name": "画",
+    "type": "作品",
+    "source": "ACT_DRAW",
+    "rule": "质量 = TAL/2 + PAINT等级×8 + 天赋10 + 颜料5 + 随机0–10；记录 subject（画的是谁）"
+  },
+  {
+    "id": "ITEM_SONG",
+    "name": "一首歌",
+    "type": "作品",
+    "source": "ACT_MUSIC",
+    "rule": "质量 = TAL/2 + MUSIC×8 + 随机0–10"
+  },
+  {
+    "id": "ITEM_CRAFT",
+    "name": "小手工",
+    "type": "作品",
+    "source": "ACT_CRAFT",
+    "rule": "质量 = TAL/3 + BOD/6 + CRAFT×8"
+  },
+  {
+    "id": "ITEM_STORY",
+    "name": "小故事",
+    "type": "作品",
+    "source": "ACT_WRITE",
+    "rule": "质量 = INT/4 + TAL/4 + WRITING×8"
+  },
+  {
+    "id": "ITEM_DISH",
+    "name": "一道菜",
+    "type": "作品",
+    "source": "ACT_COOK",
+    "rule": "质量 = BOD/4 + COOKING×10"
+  },
+  {
+    "id": "ITEM_SOUP_SU",
+    "name": "婆婆的汤",
+    "type": "作品",
+    "source": "ACT_SU 小互动“帮她煮汤”",
+    "rule": "固定质量 120"
+  },
+  {
+    "id": "ITEM_TOOTH",
+    "name": "乳牙",
+    "type": "样本",
+    "source": "EVT_TOOTH",
+    "rule": "—"
+  },
+  {
+    "id": "ITEM_HAIR",
+    "name": "一缕头发",
+    "type": "样本",
+    "source": "接 ORD_T04 后两回合之间执行",
+    "rule": "—"
+  },
+  {
+    "id": "ITEM_BAI_NOTES",
+    "name": "白医生的病历抄本",
+    "type": "证物",
+    "source": "ACT_CLINIC 小互动“抄病历”累计 3 次",
+    "rule": "—"
+  },
+  {
+    "id": "ITEM_BEAD",
+    "name": "小葵的玻璃珠",
+    "type": "剧情",
+    "source": "EVT_BEAD",
+    "rule": "—"
+  },
+  {
+    "id": "ITEM_BISCUIT_BOX",
+    "name": "生锈的饼干盒",
+    "type": "剧情",
+    "source": "EVT_BISCUIT_BOX",
+    "rule": "第 9 天起可在两回合之间打开 → EVT_OPEN_BOX"
+  },
+  {
+    "id": "ITEM_QIN_SHOE",
+    "name": "绣着“秦”的布鞋",
+    "type": "证物",
+    "source": "探险第 3 回合",
+    "rule": "可交给秦叔（好感 +30，触发对话）或交付 ORD_T06"
+  },
+  {
+    "id": "ITEM_FLO_LOG",
+    "name": "芙洛的工作日志",
+    "type": "证物",
+    "source": "LOC_OBS",
+    "rule": "truth+1"
+  },
+  {
+    "id": "ITEM_FISH",
+    "name": "一条鱼",
+    "type": "杂物",
+    "source": "ACT_LAKE 30%",
+    "rule": "可做饭（烹饪质量 +10）"
+  },
+  {
+    "id": "ITEM_BOTTLE",
+    "name": "漂流瓶",
+    "type": "杂物",
+    "source": "ACT_LAKE 10%",
+    "rule": "打开随机读到一句居民的心事"
+  },
+  {
+    "id": "ITEM_LAST_LINE",
+    "name": "半张台词",
+    "type": "遗物",
+    "source": "ORD_Y01 交付后噗噗夫人的回声来信",
+    "rule": "阿彪写到一半的戏的最后一页；交给莉莉安或放进作品柜"
+  }
+]
