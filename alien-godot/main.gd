@@ -790,6 +790,7 @@ func advance_turn() -> void:
 	if narrative:
 		narrative.tick()
 		consume_narrative_queue()
+		credits = int(game_state.get("money", credits))
 	stamina = maxi(0, stamina - (0 if action in ["自由", "发呆"] else 1))
 	mood = clampi(mood + (1 if action in ["休息", "自由", "陪苏婆婆"] else 0) - (1 if stamina <= 2 else 0), 0, 10)
 	credits += 2 if action == "集市" else 0
