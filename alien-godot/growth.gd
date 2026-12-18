@@ -51,8 +51,9 @@ func _friend() -> String:
 	return best
 
 func _target() -> String:
-	if _alive(s.target):
-		return s.target
+	var wanted:String = str(s.get("target",""))
+	if _alive(wanted):
+		return wanted
 	var friend := _friend()
 	return friend if friend != "" else ("RES_SU" if _alive("RES_SU") else "")
 
