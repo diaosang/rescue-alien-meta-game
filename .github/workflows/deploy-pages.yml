@@ -64,6 +64,27 @@ jobs:
           else
             echo "ALIEN source is already expanded; no commit needed."
           fi
+      - name: Install Godot 4.8 and Web export templates
+        run: |
+          set -euo pipefail
+          GODOT_VERSION="4.8"
+          curl -L --fail --retry 3 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo install -m 0755 "/tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          curl -L --fail --retry 3 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          unzip -q /tmp/templates.tpz -d /tmp/godot-templates
+          cp -a /tmp/godot-templates/templates/. "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+          godot --version
+      - name: Import and export Godot game for the web
+        run: |
+          set -euo pipefail
+          mkdir -p public/alien-godot-web
+          godot --headless --editor --path alien-godot --quit
+          godot --headless --path alien-godot --export-release "Web" "$GITHUB_WORKSPACE/public/alien-godot-web/index.html"
+          test -s public/alien-godot-web/index.html
+          echo "Godot web export files:"
+          find public/alien-godot-web -maxdepth 1 -type f -printf '%f %s bytes\\n'
       - name: Upload page artifact
         uses: actions/upload-pages-artifact@v3
         with:
